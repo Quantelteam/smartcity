@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SmartPath – IT FEST 2026</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+ --ink:#eaf2ff;--mut:#93aed1;--blue:#2f8bff;--cy:#4da3ff;--pur:#7c4dff;--ok:#4cd6a0;--bad:#ff6b7a;color-scheme:dark;
+ --photo:none}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Segoe UI",Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.5;
+ background:radial-gradient(900px 500px at 90% -5%,rgba(124,77,255,.28),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(47,139,255,.25),transparent 60%),#050d1f;background-attachment:fixed}
+.glass{background:linear-gradient(160deg,rgba(22,44,92,.6),rgba(10,22,50,.55));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(120,170,255,.2);border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.09)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(5,13,31,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(120,170,255,.15)}
+.bar{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--pur));box-shadow:0 0 22px rgba(79,140,255,.6)}
+.lang{display:flex;background:rgba(255,255,255,.07);border-radius:999px;padding:4px;border:1px solid rgba(120,170,255,.2)}
+.lang button{border:0;background:none;color:var(--mut);font:700 13px inherit;font-family:inherit;padding:7px 14px;border-radius:999px;cursor:pointer;transition:.3s}
+.lang button.on{background:linear-gradient(135deg,var(--blue),var(--pur));color:#fff;box-shadow:0 0 16px rgba(79,140,255,.6)}
+.hero{position:relative;min-height:470px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid rgba(120,170,255,.15)}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero:before{content:"";position:absolute;inset:0;background:var(--photo) center/cover;opacity:.55}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,13,31,.93) 8%,rgba(5,13,31,.35) 70%,transparent),linear-gradient(0deg,#050d1f,transparent 35%)}
+.hero .in{position:relative;z-index:2;max-width:1180px;margin:auto;width:100%;padding:60px 18px 90px;animation:rise .9s ease both}
+.tag{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(124,77,255,.2);border:1px solid rgba(160,130,255,.5);margin-bottom:16px}
+h1{margin:0 0 14px;font-size:clamp(34px,7vw,68px);line-height:1.05;letter-spacing:-1px;max-width:760px}
+.g{background:linear-gradient(90deg,#fff,var(--cy) 50%,#b79bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0 0 24px;max-width:540px;font-size:clamp(16px,2.4vw,19px);color:#c5d7f2}
+.cta{display:inline-block;padding:13px 26px;border-radius:14px;font-weight:700;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--blue),var(--pur));box-shadow:0 10px 30px rgba(79,100,255,.5);transition:.3s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(79,100,255,.7)}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+main{max-width:1180px;margin:-56px auto 0;padding:0 18px 40px;position:relative;z-index:3}
+.grid{display:grid;grid-template-columns:330px 1fr;gap:18px;align-items:start}
+.panel{padding:22px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 72px)}
+h2{margin:0 0 14px;font-size:19px}
+.sw{display:flex;align-items:center;gap:12px;padding:13px 12px;margin-bottom:10px;border-radius:16px;cursor:pointer;background:rgba(255,255,255,.04);border:1px solid rgba(120,170,255,.15);transition:.3s}
+.sw:hover{background:rgba(79,140,255,.12)}
+.sw.on{border-color:var(--cy);background:rgba(47,139,255,.16);box-shadow:0 0 20px rgba(47,139,255,.25)}
+.sw .ic{font-size:22px}.sw div{flex:1;font-weight:600;font-size:14.5px;line-height:1.3}
+.sw em{display:block;font-style:normal;font-size:12px;color:var(--mut);font-weight:500}
+.sw.on em{color:var(--cy)}
+.sw input{position:absolute;opacity:0;pointer-events:none}
+.tg{flex:none;width:48px;height:27px;border-radius:99px;background:#33466b;position:relative;transition:.3s}
+.tg:after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.3s;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.sw input:checked+.tg{background:linear-gradient(135deg,var(--blue),var(--pur))}
+.sw input:checked+.tg:after{transform:translateX(21px)}
+.sw input:focus-visible+.tg{outline:3px solid rgba(120,170,255,.7);outline-offset:2px}
+.btn{width:100%;border:1px solid rgba(120,170,255,.35);background:transparent;color:var(--cy);font:700 15px inherit;font-family:inherit;padding:12px;border-radius:14px;cursor:pointer;transition:.3s}
+.btn:hover{background:var(--blue);color:#fff}
+.mapcard{padding:16px}
+.res{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:18px;margin-bottom:14px;animation:pop .45s ease}
+@keyframes pop{from{transform:scale(.97);opacity:.3}}
+.res.ok{background:linear-gradient(135deg,rgba(76,214,160,.18),rgba(47,139,255,.14));border:1px solid rgba(76,214,160,.55)}
+.res.no{background:rgba(255,107,122,.14);border:1px solid rgba(255,107,122,.6)}
+.res h3{margin:0;font-size:17px}.res.ok h3{color:var(--ok)}.res.no h3{color:var(--bad)}
+.res .big{margin-left:auto;text-align:right;font-size:38px;font-weight:800;line-height:1;color:#fff}
+.res .big small{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.res ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:#ffc2c9}
+.mapbox{overflow-x:auto;border-radius:18px;background:radial-gradient(600px 300px at 70% 20%,rgba(124,77,255,.25),transparent),#071530;border:1px solid rgba(120,170,255,.18)}
+.mapin{position:relative;min-width:640px}
+.mapin svg{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;gap:6px;align-items:center;padding:6px 11px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap;background:rgba(8,20,45,.82);backdrop-filter:blur(8px);border:1px solid rgba(120,170,255,.4);box-shadow:0 6px 16px rgba(0,0,0,.5);transition:.4s}
+.pin.on{background:rgba(47,139,255,.9);border-color:#9cc8ff;box-shadow:0 0 22px rgba(77,163,255,.9)}
+.pin.bad{border-color:var(--bad);color:#ffb3bb;box-shadow:0 0 14px rgba(255,107,122,.4)}
+.flow{animation:dash 1s linear infinite}@keyframes dash{to{stroke-dashoffset:-26}}
+.beam{animation:sweep 4s ease-in-out infinite}@keyframes sweep{50%{opacity:.25}}
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.rc{padding:20px;transition:.4s}
+.rc.best{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy),0 0 40px rgba(47,139,255,.35),0 24px 60px rgba(0,0,0,.45)}
+.rc.out{border-color:rgba(255,107,122,.5);opacity:.8}
+.rh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.rh .ri{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:rgba(47,139,255,.18)}
+.rh h3{margin:0;font-size:18px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;margin-top:2px}
+.pill.g1{background:linear-gradient(135deg,var(--blue),var(--pur))}.pill.a{background:rgba(255,255,255,.12)}.pill.r{background:var(--bad);color:#2a0710}
+.rt{margin-left:auto;text-align:right;font-size:34px;font-weight:800;line-height:1}.rt small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{display:flex;gap:12px;padding:10px 0;align-items:flex-start;position:relative}
+.tl li:not(:last-child):before{content:"";position:absolute;left:14px;top:40px;bottom:-8px;width:2px;background:linear-gradient(var(--cy),transparent)}
+.n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:linear-gradient(135deg,var(--blue),var(--pur))}
+.tl b{font-size:15px}.tl p{margin:0;font-size:13.5px;color:var(--mut)}
+.tl time{margin-left:auto;font-weight:700;font-size:13px;background:rgba(255,255,255,.1);padding:3px 10px;border-radius:99px;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;margin-top:6px;padding-top:12px;border-top:1px solid rgba(120,170,255,.2);font-weight:800}
+.why{margin:10px 0 0;padding-left:18px;color:#ffb3bb;font-size:14px}
+.how{margin-top:18px;padding:24px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.st{padding:18px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(120,170,255,.15)}
+.st b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;margin-bottom:10px;background:linear-gradient(135deg,var(--blue),var(--pur))}
+.st p{margin:0;font-size:14px;color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 18px 30px}
+@media(max-width:880px){.grid,.routes,.steps{grid-template-columns:1fr}.panel{position:static}.hero{min-height:420px}.res .big{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mapin{min-width:600px}
+.fsel{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.fsel button{border:1px solid rgba(120,170,255,.3);background:rgba(255,255,255,.05);color:var(--ink);font:700 13.5px inherit;font-family:inherit;padding:8px 15px;border-radius:999px;cursor:pointer;transition:.3s}
+.fsel button:hover{background:rgba(47,139,255,.2)}
+.fsel button.on{background:linear-gradient(135deg,var(--blue),var(--pur));border-color:transparent;box-shadow:0 0 18px rgba(79,140,255,.55)}
+.fsel small{margin-left:auto;color:var(--mut);font-size:12.5px}
+.fl{transition:opacity .5s;cursor:pointer}
+#cv,#cvr{pointer-events:none}
+.pn rect,.pn path{fill:rgba(8,20,45,.9)}.pn rect{stroke:rgba(120,170,255,.55)}
+.pn text{fill:#fff;font:700 13px "Segoe UI",system-ui,sans-serif}
+.pn.on rect,.pn.on path{fill:#2f8bff}.pn.on rect{stroke:#9cc8ff}
+.pn.bad rect{stroke:#ff6b7a}.pn.bad text{fill:#ffb3bb}
+.ft{cursor:pointer}.ft rect{fill:rgba(8,20,45,.88);stroke:rgba(120,170,255,.5)}.ft circle{fill:#2f8bff}
+.ft text{fill:#fff;font:700 13px "Segoe UI",system-ui,sans-serif}.ft.on rect{stroke:#4da3ff;fill:rgba(47,139,255,.35)}
+.wp circle{fill:#fff;stroke:#2f8bff;stroke-width:3}.wp text{fill:#0a2a66;font:800 11px "Segoe UI",sans-serif;text-anchor:middle}
+.panel{max-height:calc(100vh - 92px);overflow-y:auto;scrollbar-width:thin}
+.blk{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid rgba(120,170,255,.14)}.blk:last-child{border:0;margin:0;padding:0}
+.blk h2{display:flex;align-items:center;gap:8px;font-size:13px;margin:0 0 12px;text-transform:uppercase;letter-spacing:.9px;color:var(--cy)}
+.simtag{margin-left:auto;font-size:10px;padding:2px 8px;border-radius:99px;background:rgba(255,200,87,.14);color:#ffc857;border:1px solid rgba(255,200,87,.4);letter-spacing:.6px}
+.sw div b{display:block;font-size:14.5px}.sw small{display:block;font-size:12px;color:var(--mut);font-weight:500;line-height:1.3}
+.sw em{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.7px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.1);color:var(--mut);text-transform:uppercase}
+.sw.on em{background:rgba(76,214,160,.18);color:var(--ok);box-shadow:0 0 12px rgba(76,214,160,.4)}
+#w1.on em{background:rgba(77,163,255,.2);color:var(--cy);box-shadow:0 0 12px rgba(77,163,255,.45)}#w3.on em{background:rgba(255,107,122,.18);color:var(--bad);box-shadow:0 0 12px rgba(255,107,122,.4)}
+.srow{display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:8px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(120,170,255,.13)}
+.srow .ico{font-size:20px}.srow div{flex:1}.srow b{display:block;font-size:14px}.srow small{color:var(--mut);font-size:12.5px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;animation:pu 2.2s ease-in-out infinite}
+.dot.g{background:#3be39a;box-shadow:0 0 10px #3be39a,0 0 22px rgba(59,227,154,.5)}.dot.y{background:#ffc857;box-shadow:0 0 10px #ffc857,0 0 22px rgba(255,200,87,.5)}.dot.r{background:#ff5c70;box-shadow:0 0 10px #ff5c70,0 0 22px rgba(255,92,112,.55)}
+@keyframes pu{50%{transform:scale(.8);opacity:.7}}
+.scn{display:grid;gap:7px}.scn button{text-align:left;border:1px solid rgba(120,170,255,.22);background:rgba(255,255,255,.04);color:var(--ink);font:600 13.5px inherit;font-family:inherit;padding:10px 12px;border-radius:12px;cursor:pointer;transition:.3s}
+.scn button:hover{background:rgba(47,139,255,.18);transform:translateX(3px)}.scn button.on{border-color:var(--cy);background:rgba(47,139,255,.22);box-shadow:0 0 16px rgba(47,139,255,.35)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts .btn{margin:0;padding:11px 6px;font-size:13.5px}
+.btn.sm{width:auto;margin:0;padding:9px 16px;font-size:13.5px}
+.demo{padding:18px 20px;margin-bottom:18px}.dh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.dh h2{margin:0}.dh small{color:var(--mut)}.dbtns{display:flex;gap:8px;flex-wrap:wrap}
+#dchips{display:flex;gap:8px;flex-wrap:wrap}.chipb{display:flex;gap:8px;align-items:center;border:1px solid rgba(120,170,255,.25);background:rgba(255,255,255,.05);color:var(--ink);font:600 13px inherit;font-family:inherit;padding:7px 12px;border-radius:99px;cursor:pointer;transition:.3s}
+.chipb b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.14);font-size:11px}.chipb.cur{border-color:var(--cy);box-shadow:0 0 16px rgba(77,163,255,.5)}.chipb.p{background:rgba(76,214,160,.15);border-color:var(--ok)}.chipb.f{background:rgba(255,107,122,.15);border-color:var(--bad)}
+#dinfo{margin-top:12px;display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut)}#dinfo b{color:var(--ink)}#dinfo .y{color:var(--ok);font-weight:800}#dinfo .n{color:var(--bad);font-weight:800}#dinfo .sum{margin-left:auto;color:var(--cy);font-weight:700}
+.navbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.navbar .twin{font-size:12px;color:var(--mut);padding:4px 10px;border-radius:99px;border:1px solid rgba(120,170,255,.25)}
+.cta2{border:0;color:#fff;font:700 14.5px inherit;font-family:inherit;padding:11px 20px;border-radius:14px;cursor:pointer;background:linear-gradient(135deg,var(--blue),var(--pur));box-shadow:0 8px 24px rgba(79,100,255,.5);transition:.3s}
+.cta2:hover:not(:disabled){transform:translateY(-2px)}.cta2:disabled{opacity:.45;cursor:not-allowed}.cta2.run{background:linear-gradient(135deg,#ff6b7a,#b4366a)}
+.navnote{font-size:12.5px;color:var(--mut)}.prog{flex:1;min-width:90px;height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),#b79bff);box-shadow:0 0 10px var(--cy)}
+.mapwrap{position:relative}.tbn{position:absolute;z-index:5;left:50%;top:14px;transform:translateX(-50%);padding:10px 20px;border-radius:99px;font-weight:800;background:linear-gradient(135deg,rgba(47,139,255,.95),rgba(124,77,255,.95));box-shadow:0 0 30px rgba(79,140,255,.7);opacity:0;pointer-events:none;white-space:nowrap}
+.tbn.show{animation:tb 2.6s ease both}@keyframes tb{0%{opacity:0;transform:translate(-50%,-14px) scale(.9)}12%,80%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,10px)}}
+.mapwrap.fx .mapbox{animation:fx 1s ease}@keyframes fx{30%{box-shadow:inset 0 0 70px rgba(77,163,255,.65)}}
+.vring{fill:rgba(77,163,255,.4);transform-box:fill-box;transform-origin:center;animation:vp 1.6s ease-out infinite}@keyframes vp{from{transform:scale(.6);opacity:1}to{transform:scale(2.4);opacity:0}}
+.fl.sel{filter:drop-shadow(0 0 16px rgba(77,163,255,.75))}
+.insights{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.insights>section{padding:20px}.insights h2{font-size:17px}.mut{color:var(--mut)}
+.rtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.tiles div{padding:10px 6px;text-align:center;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(120,170,255,.14)}.tiles big{display:block;font-size:26px;font-weight:800;color:#fff}.tiles small{font-size:11px;color:var(--mut);line-height:1.2;display:block}
+.nsteps{list-style:none;margin:0;padding:0}.stp{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:14px;border:1px solid transparent;transition:.4s;opacity:.7}
+.stp b{font-size:14.5px}.stp p{margin:0;font-size:13px;color:var(--mut)}.stp time{margin-left:auto;font-weight:700;font-size:12.5px;background:rgba(255,255,255,.1);padding:3px 9px;border-radius:99px;white-space:nowrap}
+.stp.act{opacity:1;border-color:var(--cy);background:rgba(47,139,255,.16);box-shadow:0 0 20px rgba(47,139,255,.3);transform:translateX(4px)}.stp.done{opacity:.5}.stp.done .n{background:var(--ok);color:#06241a}
+.verd{margin:12px 0;padding:12px 14px;border-radius:14px;font-weight:800}.verd.ok{background:rgba(76,214,160,.16);color:var(--ok);border:1px solid var(--ok)}.verd.warn{background:rgba(255,200,87,.14);color:#ffc857;border:1px solid #ffc857}.verd.bad{background:rgba(255,107,122,.14);color:var(--bad);border:1px solid var(--bad)}
+.chk{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(120,170,255,.15)}.chk i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}
+.chk.ok i{background:rgba(76,214,160,.2);color:var(--ok)}.chk.warn i{background:rgba(255,200,87,.2);color:#ffc857}.chk.bad i{background:rgba(255,107,122,.2);color:var(--bad)}.chk b{display:block;font-size:14px}.chk span{font-size:13px;color:var(--mut)}
+.rules{margin-top:10px;font-size:13px;color:var(--mut)}.rules summary{cursor:pointer;color:var(--cy);font-weight:700}.rules li{margin:6px 0}
+.wl{margin:10px 0;padding-left:20px;font-size:14px}.wl li.bad{color:#ffc2c9}.wl li.ok{color:#bff3dc}.concl{padding:12px 14px;border-radius:14px;margin:10px 0;background:rgba(47,139,255,.14);border:1px solid rgba(77,163,255,.4);font-size:14px}
+.crow{padding:12px;border-radius:16px;margin-bottom:10px;border:1px solid rgba(120,170,255,.15);background:rgba(255,255,255,.04)}.crow.win{border-color:var(--cy);box-shadow:0 0 22px rgba(47,139,255,.3)}.crow.off{opacity:.65}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.cbar{position:relative;height:24px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.cbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--blue),var(--pur));border-radius:99px;transition:width .6s}.crow.off .cbar i{background:linear-gradient(90deg,#8a3040,#ff6b7a)}.cbar em{position:absolute;right:10px;top:2px;font-style:normal;font-weight:800;font-size:13px}
+.cf{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--mut)}.cf .y{color:var(--ok)}.cf .n{color:var(--bad)}
+#toasts{position:fixed;right:14px;top:calc(env(safe-area-inset-top,0px) + 70px);z-index:50;display:flex;flex-direction:column;gap:10px;width:min(360px,calc(100vw - 28px))}
+.toast{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);cursor:pointer;border:1px solid;animation:tin .45s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.toast i{font-style:normal;font-size:22px}.toast b{display:block}.toast span{font-size:13.5px;opacity:.92}
+.toast.bad{background:rgba(70,15,25,.88);border-color:var(--bad);box-shadow:0 0 28px rgba(255,107,122,.35)}.toast.warn{background:rgba(70,55,10,.88);border-color:#ffc857}.toast.info{background:rgba(10,35,80,.9);border-color:var(--cy)}.toast.ok{background:rgba(8,60,45,.9);border-color:var(--ok)}
+.toast.out{opacity:0;transform:translateX(30px);transition:.4s}@keyframes tin{from{opacity:0;transform:translateX(40px) scale(.95)}}
+@media(max-width:880px){.insights{grid-template-columns:1fr}.panel{max-height:none}.tiles{grid-template-columns:repeat(2,1fr)}}
+.nomsg{position:absolute;z-index:6;left:50%;top:42%;transform:translate(-50%,-50%) scale(.9);padding:16px 26px;border-radius:18px;font-weight:800;font-size:18px;text-align:center;max-width:86%;background:rgba(70,15,25,.92);border:1px solid var(--bad);box-shadow:0 0 40px rgba(255,107,122,.5);opacity:0;pointer-events:none;transition:.4s}.nomsg.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.phase{position:absolute;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);padding:8px 18px;border-radius:99px;font-weight:700;font-size:13.5px;background:rgba(8,20,45,.9);border:1px solid var(--cy);box-shadow:0 0 20px rgba(77,163,255,.5);opacity:0;transition:.3s;white-space:nowrap;pointer-events:none}.phase.show{opacity:1}
+.fi{fill:#7fe9ff;font:800 11px "Segoe UI",sans-serif;text-anchor:middle;paint-order:stroke;stroke:#07142e;stroke-width:3px}
+#locs h4{margin:10px 0 6px;font-size:12px;color:var(--mut)}.lg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lg button{text-align:left;border:1px solid rgba(120,170,255,.22);background:rgba(255,255,255,.04);color:var(--ink);font:600 12.5px/1.25 "Segoe UI",system-ui,sans-serif;padding:8px;border-radius:11px;cursor:pointer;overflow-wrap:anywhere}
+.lg button:hover{background:rgba(47,139,255,.18)}.lg button.on{border-color:var(--cy);background:rgba(47,139,255,.3);box-shadow:0 0 14px rgba(47,139,255,.4)}
+.pn[data-loc],.rm{cursor:pointer}.pn text{font-size:11px}.mapin{min-width:700px}
+@media(max-width:880px){.grid,.routes,.insights,.steps{grid-template-columns:minmax(0,1fr)}.navbar{min-width:0}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+ <div class="logo"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2 4 21l8-4 8 4z"/></svg></i>SmartPath</div>
+ <div class="lang" role="group" aria-label="Language"><button data-l="kk">ҚАЗ</button><button data-l="ru">РУС</button><button data-l="en">ENG</button></div>
+</div></header>
+
+<section class="hero">
+ <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060f26"/><stop offset="1" stop-color="#0d2a5e"/></linearGradient>
+   <linearGradient id="hf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173a78"/><stop offset="1" stop-color="#050d1f"/></linearGradient>
+   <linearGradient id="hw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f8bff" stop-opacity=".1"/><stop offset="1" stop-color="#7c4dff" stop-opacity=".5"/></linearGradient>
+   <radialGradient id="hs"><stop offset="0" stop-color="#b79bff"/><stop offset=".4" stop-color="#7c4dff" stop-opacity=".7"/><stop offset="1" stop-color="#7c4dff" stop-opacity="0"/></radialGradient>
+   <filter id="bl"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <rect width="1200" height="520" fill="url(#hb)"/>
+  <polygon points="0,0 1200,0 760,230 440,230" fill="#0a1736"/>
+  <polygon points="0,520 1200,520 760,300 440,300" fill="url(#hf)"/>
+  <polygon points="0,0 440,230 440,300 0,520" fill="#0c2250"/>
+  <polygon points="1200,0 760,230 760,300 1200,520" fill="#0c2250"/>
+  <polygon points="40,90 400,250 400,290 40,430" fill="url(#hw)"/><polygon points="1160,90 800,250 800,290 1160,430" fill="url(#hw)"/>
+  <ellipse cx="600" cy="270" rx="230" ry="110" fill="url(#hs)"/>
+  <rect x="520" y="228" width="160" height="72" rx="4" fill="#2a1f7a" stroke="#b79bff" stroke-width="2"/>
+  <g filter="url(#bl)" stroke-linecap="round"><line x1="520" y1="0" x2="575" y2="228" stroke="#fff" stroke-width="12" opacity=".8"/><line x1="680" y1="0" x2="625" y2="228" stroke="#fff" stroke-width="12" opacity=".8"/><line x1="300" y1="0" x2="500" y2="230" stroke="#4da3ff" stroke-width="8" opacity=".6"/><line x1="900" y1="0" x2="700" y2="230" stroke="#4da3ff" stroke-width="8" opacity=".6"/>
+   <line x1="500" y1="520" x2="575" y2="300" stroke="#4da3ff" stroke-width="10" opacity=".35"/><line x1="700" y1="520" x2="625" y2="300" stroke="#4da3ff" stroke-width="10" opacity=".35"/></g>
+ </svg>
+ <div class="in">
+  <span class="tag">✦ <span data-t="tag"></span></span>
+  <h1><span class="g">SmartPath</span> <span data-t="tl"></span></h1>
+  <p data-t="sub"></p>
+  <a class="cta" href="#app" data-t="cta"></a>
+ </div>
+</section>
+
+<main id="app">
+ <section class="glass demo" id="demo"><div class="dh"><div><h2>🎬 <span data-t="demoT"></span></h2><small data-t="demoNote"></small></div><div class="dbtns"><button class="btn sm" id="dRun" data-t="demoRun"></button><button class="btn sm" id="dNext" data-t="demoNext"></button><button class="btn sm" id="dStop" data-t="demoStop"></button></div></div><div id="dchips"></div><div id="dinfo"></div></section>
+ <div class="grid">
+  <aside class="glass panel">
+   <div class="blk"><h2>🏢 <span data-t="stT"></span><small class="simtag" data-t="sim"></small></h2><div id="status"></div></div>
+   <div class="blk"><h2>📍 <span data-t="locT"></span></h2><small class="mut" data-t="locHint"></small><div id="locs"></div></div>
+   <div class="blk"><h2>⚙️ <span data-t="setT"></span></h2>
+    <label class="sw" id="w1"><span class="ic">♿</span><div><b data-t="s1"></b><small data-t="d1"></small></div><em></em><input type="checkbox" id="noStairs"><i class="tg"></i></label>
+    <label class="sw" id="w2"><span class="ic">🛗</span><div><b data-t="s2"></b><small data-t="d2"></small></div><em></em><input type="checkbox" id="lift" checked><i class="tg"></i></label>
+    <label class="sw" id="w3"><span class="ic">🚧</span><div><b data-t="s3"></b><small data-t="d3"></small></div><em></em><input type="checkbox" id="closed"><i class="tg"></i></label>
+   </div>
+   <div class="blk"><h2>🏬 <span data-t="floorsT"></span></h2><div class="fsel" role="group"><button data-f="-1" data-t="all"></button><button data-f="0" data-t="f1"></button><button data-f="1" data-t="f2"></button><button data-f="2" data-t="f3"></button></div></div>
+   <div class="blk"><h2>🧪 <span data-t="whatT"></span><small class="simtag" data-t="sim"></small></h2><div class="scn"><button data-s="0" data-t="sc0"></button><button data-s="1" data-t="sc1"></button><button data-s="2" data-t="sc2"></button><button data-s="3" data-t="sc3"></button><button data-s="4" data-t="sc4"></button></div></div>
+   <div class="blk"><h2>⚡ <span data-t="actT"></span></h2><div class="acts"><button class="btn" id="recalc" data-t="recalc"></button><button class="btn" id="reset" data-t="reset"></button></div></div>
+  </aside>
+  <section class="glass mapcard" aria-live="polite">
+   <div id="result"></div>
+   <div class="navbar"><button class="cta2" id="navBtn"></button><span class="navnote" data-t="navNote"></span><div class="prog"><i id="pbar"></i></div><span class="twin" data-t="twin"></span></div>
+   <div class="mapwrap" id="mbox"><div class="tbn" id="tbn"></div><div class="nomsg" id="nomsg"></div><div class="phase" id="phase"></div><div class="mapbox"><div class="mapin"><svg id="map" viewBox="0 0 860 1220" role="img" aria-label="3D digital twin"></svg></div></div></div>
+  </section>
+ </div>
+ <div class="insights"><section class="glass" id="rinfo"></section><section class="glass" id="guard"></section><section class="glass" id="cmp"></section><section class="glass" id="why"></section></div>
+ <div class="routes" id="routes"></div>
+ <section class="glass how" id="how">
+  <h2 data-t="howT"></h2>
+  <div class="steps"><div class="st"><b>1</b><p data-t="h1"></p></div><div class="st"><b>2</b><p data-t="h2"></p></div><div class="st"><b>3</b><p data-t="h3"></p></div></div>
+ </section>
+</main>
+<div id="toasts" aria-live="polite"></div>
+<footer>SmartPath · IT FEST 2026 · Smart City</footer>
+
+<script>
+const I18N={
+en:{tag:"IT FEST 2026 · Smart City",tl:"— Find Your Way",sub:"Indoor navigation for the school festival. Set the conditions and SmartPath instantly finds the fastest accessible route to the stage.",cta:"Open the navigator",
+ cond:"Control panel",s1:"I need a route without stairs",s2:"Elevator is working",s3:"Stair passage is closed",on:"On",off:"Off",reset:"↺ Reset",
+ entrance:"Entrance",hall:"Hall",stairs:"Stairs",elevator:"Elevator",stage:"Stage",min:"min",
+ rStairs:"Stairs route",rLift:"Elevator route",total:"Total time",best:"★ Fastest",avail:"Available",unav:"Unavailable",
+ okT:"Recommended route",noT:"No route available",noS:"Every route is blocked:",
+ whySteps:"it has steps, but you need a step-free route",whyClosed:"the stair passage is closed",whyLift:"the elevator is not working",
+ howT:"How it works",h1:"Set the conditions with the three switches: step-free need, elevator status and stair closure.",
+ h2:"SmartPath removes every route that cannot be used and compares the total time of the rest.",
+ h3:"The fastest remaining route is shown step by step. If none is left, the reasons are listed per route.",
+ seg:["Entrance → Hall","Hall → Stage","Hall → Elevator","Elevator → Stage"],
+ dir:["Walk through the glass entrance doors into the Hall","Climb the stairs up to the Stage","Follow the signs to the elevator","Ride up and step out onto the Stage"]},
+ru:{tag:"IT FEST 2026 · Smart City",tl:"— Найди свой путь",sub:"Навигация внутри школы на фестивале. Задайте условия — SmartPath мгновенно найдёт самый быстрый доступный путь к сцене.",cta:"Открыть навигатор",
+ cond:"Панель управления",s1:"Нужен путь без ступеней",s2:"Лифт работает",s3:"Проход по лестнице закрыт",on:"Вкл",off:"Выкл",reset:"↺ Сбросить",
+ entrance:"Вход",hall:"Холл",stairs:"Лестница",elevator:"Лифт",stage:"Сцена",min:"мин",
+ rStairs:"Через лестницу",rLift:"Через лифт",total:"Общее время",best:"★ Самый быстрый",avail:"Доступен",unav:"Недоступен",
+ okT:"Рекомендуемый путь",noT:"Доступного пути нет",noS:"Все маршруты закрыты:",
+ whySteps:"на нём есть ступени, а нужен путь без ступеней",whyClosed:"проход по лестнице закрыт",whyLift:"лифт не работает",
+ howT:"Как это работает",h1:"Задайте условия тремя переключателями: путь без ступеней, состояние лифта и закрытие лестницы.",
+ h2:"SmartPath исключает все непригодные маршруты и сравнивает общее время оставшихся.",
+ h3:"Самый быстрый из оставшихся показан по шагам. Если путей нет, причины указаны по каждому маршруту.",
+ seg:["Вход → холл","Холл → сцена","Холл → лифт","Лифт → сцена"],
+ dir:["Пройдите через стеклянные входные двери в холл","Поднимитесь по лестнице к сцене","Следуйте указателям к лифту","Поднимитесь на лифте и выйдите к сцене"]},
+kk:{tag:"IT FEST 2026 · Smart City",tl:"— Жолыңды тап",sub:"Мектеп фестивалі үшін ғимарат ішіндегі навигация. Шарттарды таңдаңыз — SmartPath сахнаға баратын ең жылдам қолжетімді жолды бірден табады.",cta:"Навигаторды ашу",
+ cond:"Басқару панелі",s1:"Баспалдақсыз жол керек",s2:"Лифт жұмыс істеп тұр",s3:"Баспалдақ өтпесі жабық",on:"Қосулы",off:"Өшірулі",reset:"↺ Қалпына келтіру",
+ entrance:"Кіреберіс",hall:"Холл",stairs:"Баспалдақ",elevator:"Лифт",stage:"Сахна",min:"мин",
+ rStairs:"Баспалдақ арқылы",rLift:"Лифт арқылы",total:"Жалпы уақыт",best:"★ Ең жылдам",avail:"Қолжетімді",unav:"Қолжетімсіз",
+ okT:"Ұсынылатын жол",noT:"Қолжетімді жол жоқ",noS:"Барлық бағыт жабық:",
+ whySteps:"онда баспалдақ бар, ал сізге баспалдақсыз жол керек",whyClosed:"баспалдақ өтпесі жабық",whyLift:"лифт жұмыс істемейді",
+ howT:"Қалай жұмыс істейді",h1:"Үш қосқышпен шарттарды таңдаңыз: баспалдақсыз жол, лифт күйі және баспалдақтың жабылуы.",
+ h2:"SmartPath жарамсыз бағыттарды алып тастап, қалғандарының жалпы уақытын салыстырады.",
+ h3:"Қалғандарының ең жылдамы қадам-қадам көрсетіледі. Жол болмаса, себебі әр бағыт бойынша жазылады.",
+ seg:["Кіреберіс → холл","Холл → сахна","Холл → лифт","Лифт → сахна"],
+ dir:["Шыны кіреберіс есігінен өтіп, холлға кіріңіз","Баспалдақпен сахнаға көтеріліңіз","Лифтке қарай белгілер бойымен жүріңіз","Лифтпен көтеріліп, сахнаға шығыңыз"]}
+};
+const $=id=>document.getElementById(id);
+let lang="en";
+try{const s=localStorage.getItem("sp-lang");if(I18N[s])lang=s}catch(e){}
+
+/* Route calculation: same three rules as before, now from any selected location */
+function solve(st,from=origin){
+  const out=routesFor(from).map(r=>{
+    const why=[];
+    if(r.id==="stairs"){if(st.noStairs)why.push("whySteps");if(st.closed)why.push("whyClosed");}
+    else if(r.id==="lift"&&!st.lift)why.push("whyLift");
+    const total=r.segs.reduce((a,s)=>a+s[1],0);
+    return{r,why,total,ok:why.length===0};
+  });
+  const ok=out.filter(x=>x.ok).sort((a,b)=>a.total-b.total);
+  return{out,best:ok[0]||null};
+}
+const state=()=>({noStairs:$("noStairs").checked,lift:$("lift").checked,closed:$("closed").checked});
+
+/* ---------- 3-floor isometric building ---------- */
+Object.assign(I18N.en,{all:"All floors",f1:"1st Floor",f2:"2nd Floor",f3:"3rd Floor",ramp:"Ramp",hint:"Tap a floor to zoom in",
+ dir:["Enter, follow the main corridor, turn right and take the gentle ramp up to the Hall","Climb the stairs from the Hall to the 3rd floor, then follow the walkway to the Stage","From the Hall walk past the columns to the elevator","Ride the elevator to the 3rd floor and walk down the aisle to the Stage"]});
+Object.assign(I18N.ru,{all:"Все этажи",f1:"1 этаж",f2:"2 этаж",f3:"3 этаж",ramp:"Пандус",hint:"Нажмите на этаж для приближения",
+ dir:["Войдите, пройдите по главному коридору, поверните и поднимитесь по пологому пандусу в холл","Поднимитесь по лестнице на 3 этаж и пройдите по галерее к сцене","Из холла пройдите мимо колонн к лифту","Поднимитесь на лифте на 3 этаж и пройдите по проходу к сцене"]});
+Object.assign(I18N.kk,{all:"Барлық қабат",f1:"1-қабат",f2:"2-қабат",f3:"3-қабат",ramp:"Пандус",hint:"Жақындату үшін қабатты басыңыз",
+ dir:["Кіріп, негізгі дәліз бойымен жүріп, бұрылып, пандуспен холлға көтеріліңіз","Баспалдақпен 3-қабатқа көтеріліп, галерея арқылы сахнаға барыңыз","Холлдан бағандардың жанымен лифтке барыңыз","Лифтпен 3-қабатқа көтеріліп, өтпе жолмен сахнаға барыңыз"]});
+
+const TW=26,TH=13,OX=280,OY=860,H=360,WH=56,GW=16,GD=10;
+const P=(x,y,z=0)=>[OX+(x-y)*TW,OY+(x+y)*TH-z];
+const pt=a=>a.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
+const poly=(a,f,e="")=>`<polygon points="${pt(a)}" fill="${f}" ${e}/>`;
+const flat=(x,y,w,d,z,f,e="")=>poly([P(x,y,z),P(x+w,y,z),P(x+w,y+d,z),P(x,y+d,z)],f,e);
+const box=(x,y,w,d,h,c,z0=0)=>poly([P(x,y+d,z0),P(x+w,y+d,z0),P(x+w,y+d,h),P(x,y+d,h)],c[1])+poly([P(x+w,y,z0),P(x+w,y+d,z0),P(x+w,y+d,h),P(x+w,y,h)],c[2])+flat(x,y,w,d,h,c[0]);
+const wallY=(y,x1,x2,z,h,f,e="")=>poly([P(x1,y,z),P(x2,y,z),P(x2,y,z+h),P(x1,y,z+h)],f,e);
+const wallX=(x,y1,y2,z,h,f,e="")=>poly([P(x,y1,z),P(x,y2,z),P(x,y2,z+h),P(x,y1,z+h)],f,e);
+const ln=(a,b,st)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${st}"/>`;
+const C={white:["#e8f0ff","#a9c1ec","#7f9fd8"],stage:["#4a37b8","#2a1f7a","#1c1450"],step:["#d8e6ff","#86a8e4","#628ac9"],base:["#0d2447","#081a36","#06132a"],
+ wall:["#e6eeff","#b6c9ee","#8ea9dc"],wood:["#d6b27a","#9a7442","#7a5a31"],seat:["#9a78ff","#5a38c4","#432a98"],bA:["#8d6bff","#5f3fd0","#4a2fb0"],bB:["#3cc6ff","#1f8fcf","#1778ad"],dark:["#3a3f58","#262a40","#1a1d32"]};
+const M=`matrix(${TW} ${TH} ${-TW} ${TH} ${OX} ${OY})`;
+const DEFS=`<defs>
+<filter id="blur"><feGaussianBlur stdDeviation="9"/></filter><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+<linearGradient id="gWall" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3a7be0" stop-opacity=".42"/><stop offset="1" stop-color="#9ab8ff" stop-opacity=".08"/></linearGradient>
+<linearGradient id="gDoor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fcaff"/><stop offset="1" stop-color="#2b6fe0"/></linearGradient>
+<linearGradient id="gScr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c4dff"/><stop offset=".6" stop-color="#2f8bff"/><stop offset="1" stop-color="#46e0ff"/></linearGradient>
+<linearGradient id="gCur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a1d6e"/><stop offset=".5" stop-color="#9a2f8f"/><stop offset="1" stop-color="#4a1560"/></linearGradient>
+<linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4c4ff" stop-opacity=".75"/><stop offset="1" stop-color="#7c4dff" stop-opacity=".05"/></linearGradient>
+<linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd0ff" stop-opacity=".38"/><stop offset="1" stop-color="#4d8cf0" stop-opacity=".2"/></linearGradient>
+<linearGradient id="rampG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6fb0ff"/><stop offset="1" stop-color="#d4e6ff"/></linearGradient>
+<radialGradient id="pool"><stop offset="0" stop-color="#cfe2ff" stop-opacity=".4"/><stop offset="1" stop-color="#cfe2ff" stop-opacity="0"/></radialGradient>
+<pattern id="tile" patternUnits="userSpaceOnUse" width="1" height="1" patternTransform="${M}"><rect width="1" height="1" fill="#b9cbe6"/><rect x=".02" y=".02" width=".96" height=".96" fill="#e9f1fc"/></pattern>
+<pattern id="parq" patternUnits="userSpaceOnUse" width="1" height="1" patternTransform="${M}"><rect width="1" height="1" fill="#b9cbe6"/><rect x=".02" y=".02" width=".96" height=".46" fill="#eef2fb"/><rect x=".02" y=".52" width=".96" height=".46" fill="#e2e9f7"/></pattern>
+<pattern id="carp" patternUnits="userSpaceOnUse" width=".5" height=".5" patternTransform="${M}"><rect width=".5" height=".5" fill="#d9d2f4"/><circle cx=".25" cy=".25" r=".07" fill="#c3b8ee"/></pattern>
+<pattern id="tape" patternUnits="userSpaceOnUse" width="14" height="14" patternTransform="rotate(45)"><rect width="7" height="14" fill="#ff6b7a"/><rect x="7" width="7" height="14" fill="#fff"/></pattern></defs>`;
+
+function floor(k){
+ const b=k*H,tex=["tile","parq","carp"][k];let s="";
+ s+=flat(.6,1,GW,GD,b-40,"rgba(0,0,0,.5)",'filter="url(#blur)"');
+ s+=box(0,0,GW,GD,b,C.base,b-14)+flat(0,0,GW,GD,b,`url(#${tex})`);
+ [[2,2],[6,2],[11,2],[3,8],[8,8],[12,8]].forEach(l=>{const p=P(l[0],l[1],b);s+=`<ellipse cx="${p[0]}" cy="${p[1]}" rx="85" ry="40" fill="url(#pool)"/>`;});
+ s+=wallY(0,0,GW,b,WH,"url(#gWall)")+wallX(0,0,GD,b,WH,"url(#gWall)");
+ for(let i=0;i<=GW;i+=2)s+=ln(P(i,0,b),P(i,0,b+WH),"rgba(180,210,255,.35)");
+ for(let i=0;i<=GD;i+=2)s+=ln(P(0,i,b),P(0,i,b+WH),"rgba(180,210,255,.35)");
+ s+=wallY(0,0,GW,b,8,"#8fb0e6")+wallX(0,0,GD,b,8,"#7c9fdc");
+ s+=wallY(GD,0,GW,b,12,"rgba(160,210,255,.18)",'stroke="#cfe3ff" stroke-width=".8"')+wallX(GW,0,GD,b,12,"rgba(160,210,255,.18)",'stroke="#cfe3ff" stroke-width=".8"');
+ s+=`<polyline points="${pt([P(0,GD,b+2),P(GW,GD,b+2),P(GW,0,b+2)])}" fill="none" stroke="#4da3ff" stroke-width="2.5" opacity=".8"/>`;
+ return s;
+}
+const part=(x1,y1,x2,y2,z)=>box(Math.min(x1,x2)-.06,Math.min(y1,y2)-.06,Math.abs(x2-x1)+.12,Math.abs(y2-y1)+.12,z+24,C.wall,z);
+const desks=(x1,x2,y1,y2,b,c=C.wood)=>{let s="";for(let y=y1;y<y2;y+=.9)for(let x=x1;x<x2;x+=.95)s+=box(x,y,.55,.4,b+9,c,b);return s;};
+
+/* ===== Expanded school: locations, rooms, corridors (all conditions and distances are simulated) ===== */
+/* [id, floor index, name key, icon, x1, y1, x2, y2] — back rooms y 0..4, corridor y 4..6, front rooms y 6..10 */
+const ROOMS=[
+ ["sport",0,"sport","🏀",0,0,5.6,4],["cafe",0,"cafe","🍽️",5.6,0,10,4],["ward",0,"ward","🧥",10,0,13,4],
+ ["entrance",0,"entrance","🚪",0,6,3,10],["hall",0,"hall","🏛️",3,6,9.4,10],["wc1",0,"wc","🚻",9.4,6,13,10],
+ ["library",1,"library","📚",0,0,6,4],["lab",1,"lab","💻",6,0,10,4],["wc2",1,"wc","🚻",10,0,13,4],
+ ["class1",1,"class1","✏️",0,6,3.6,10],["class2",1,"class2","📐",3.6,6,7.4,10],["music",1,"music","🎵",7.4,6,13,10],
+ ["stage",2,"stage","🎤",0,0,9,10],["class3",2,"class3","🔬",9,0,13,4],["wc3",2,"wc","🚻",9,6,13,10]];
+const room=id=>ROOMS.find(r=>r[0]===id);
+let origin="entrance";
+const EX=14.3,STAGE=[3.2,5,2*H+14];
+const anchor=r=>{const x=(r[4]+r[6])/2;return r[0]==="entrance"?[1.4,8.2]:r[0]==="stage"?[3.2,5]:[x,r[5]<4?2.2:7.9];};
+const doorX=r=>(r[4]+r[6])/2;
+
+/* furniture */
+const disc=(x,y,z,r,f,e="")=>{const p=P(x,y,z);return `<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="${(r*TW*1.2).toFixed(1)}" ry="${(r*TH*1.2).toFixed(1)}" fill="${f}" ${e}/>`;};
+const chair=(x,y,b,c=C.bB)=>box(x,y,.28,.28,b+6,c,b);
+const roundTable=(x,y,b)=>chair(x-.7,y-.15,b,C.bA)+chair(x-.15,y-.7,b,C.bA)+disc(x,y,b+10,.48,"#fff",'stroke="#d6a15c" stroke-width="2"')+chair(x+.45,y-.15,b,C.bA)+chair(x-.15,y+.45,b,C.bA);
+const shelf=(x,y,w,b)=>{let s=box(x,y,w,.35,b+34,C.wood,b);const col=["#e5484d","#2f8bff","#30a46c","#f5a524","#8e4ec6"];for(let r=0;r<3;r++)for(let i=0;i<Math.floor(w/.16);i++)s+=wallY(y+.36,x+.05+i*.16,x+.15+i*.16,b+4+r*10,7,col[(i+r*2)%5]);return s;};
+const lockers=(x,y,n,b)=>{let s="";for(let i=0;i<n;i++)s+=box(x+i*.36,y,.33,.35,b+32,i%2?C.bB:C.bA,b);return s;};
+const pc=(x,y,b)=>box(x,y,.8,.45,b+9,C.white,b)+box(x+.18,y+.08,.45,.08,b+21,C.dark,b+10)+wallY(y+.17,x+.22,x+.59,b+12,7,"#46e0ff")+chair(x+.25,y+.65,b);
+const board=(y,x1,x2,b)=>wallY(y,x1,x2,b+14,30,"#1f6f54",'stroke="#d6b27a" stroke-width="2"');
+const classroom=(x1,x2,y1,b,onBack)=>(onBack?board(.03,x1+.8,x2-.8,b):"")+desks(x1+.4,x2-.6,y1,y1+2.4,b)+box(x2-.9,y1-.5,.6,.35,b+12,C.bA,b);
+const toilets=(x1,y1,b)=>{let s="";for(let i=0;i<3;i++){const x=x1+.35+i*.95;s+=box(x,y1,.07,1.3,b+28,C.bB,b)+box(x+.3,y1+.15,.35,.45,b+8,C.white,b)+disc(x+.47,y1+.45,b+9,.14,"#7fc4ff");}return s+box(x1+.4,y1+2.1,2.2,.4,b+11,C.white,b)+disc(x1+.9,y1+2.3,b+12,.13,"#46b4ff")+disc(x1+1.9,y1+2.3,b+12,.13,"#46b4ff");};
+const plant=(x,y,b)=>box(x,y,.25,.25,b+8,C.wood,b)+disc(x+.12,y+.12,b+16,.28,"#2fa866");
+const windows=(b,x1,x2)=>{let s="";for(let x=x1+.35;x+.9<x2;x+=1.4)s+=wallY(.01,x,x+.9,b+20,30,"#cdeeff",'stroke="#fff" stroke-width="1.5"')+ln(P(x+.45,.01,b+20),P(x+.45,.01,b+50),"#fff");return s;};
+const tint={sport:"#e8b878",cafe:"#ffe2b8",ward:"#e4dcff",entrance:"#cfe8ff",hall:"#e9e2ff",wc1:"#d4f3f1",wc2:"#d4f3f1",wc3:"#d4f3f1",library:"#f0dfc0",lab:"#d9e8ff",class1:"#dff3df",class2:"#fff0c9",class3:"#dff3df",music:"#ffdbe8",stage:"#c9bdf5"};
+
+function shell(k){
+ const b=k*H,rs=ROOMS.filter(r=>r[1]===k);let s=floor(k);
+ rs.forEach(r=>{s+=flat(r[4]+.05,r[5]+.05,r[6]-r[4]-.1,r[7]-r[5]-.1,b,tint[r[0]],`class="rm" data-loc="${r[0]}"`);});
+ s+=flat(0,4,GW,2,b,"#f7fbff",'opacity=".96"')+flat(13,0,3,4,b,"#eef5ff")+flat(13,6,3,4,b,"#eef5ff");
+ for(let x=1;x<GW;x+=2)s+=disc(x,5,b,.28,"rgba(255,214,120,.35)");
+ s+=windows(b,0,13);
+ return s;
+}
+/* partitions with a door in front of every room */
+function walls(k){
+ const b=k*H,rs=ROOMS.filter(r=>r[1]===k&&r[0]!=="stage");let back="",front="";
+ rs.forEach(r=>{const isBack=r[5]<4,y=isBack?4:6,d=doorX(r),h=isBack?16:12;
+  const seg=part(r[4],y,d-.55,y,b)+part(d+.55,y,r[6],y,b)+wallY(y,d-.5,d+.5,b,3,"#8fcaff")+box(d-.58,y-.08,.1,.16,b+34,C.bA,b)+box(d+.48,y-.08,.1,.16,b+34,C.bA,b)+box(d-.58,y-.08,1.16,.16,b+37,C.bA,b+33);
+  if(isBack)back+=seg;else front+=seg;
+  if(r[6]<13||k<2)back+=part(r[6],isBack?0:6,r[6],isBack?4:10,b);
+ });
+ return{back,front};
+}
+function f1(){const b=0,w=walls(0);let s=shell(0);
+ s+=wallY(.6,.6,5,b,2,"#fff")+`<polyline points="${pt([P(.5,.5,1),P(5.1,.5,1),P(5.1,3.6,1),P(.5,3.6,1),P(.5,.5,1)])}" fill="none" stroke="#fff" stroke-width="2"/>`+ln(P(2.8,.5,1),P(2.8,3.6,1),"#fff")+disc(2.8,2,1,.6,"none",'stroke="#fff" stroke-width="2"');
+ [[.35,2],[5.15,2]].forEach(p=>s+=box(p[0],p[1],.08,.08,b+40,C.dark,b)+wallX(p[0],p[1]-.4,p[1]+.5,b+36,18,"#fff",'stroke="#e5484d" stroke-width="2"')+disc(p[0]+(p[0]<2?.3:-.2),p[1],b+36,.2,"none",'stroke="#ff8a30" stroke-width="3"'));
+ [[1.6,2.8],[3.5,1.2],[4,2.7]].forEach(p=>s+=disc(p[0],p[1],b+5,.17,"#ff8a30",'stroke="#7a3a00"'));
+ s+=box(6,.2,3.4,.5,b+14,C.white,b);[[6.7,1.7],[8.7,1.7],[6.7,3.1],[8.8,3.1]].forEach(p=>s+=roundTable(p[0],p[1],b));
+ s+=lockers(10.3,.3,7,b)+lockers(10.3,1.8,7,b)+box(10.5,3,1.8,.3,b+10,C.wood,b);
+ s+=w.back;
+ s+=wallX(.02,7.2,9.2,b,52,"url(#gDoor)",'stroke="#fff" stroke-width="2"')+ln(P(.02,8.2,0),P(.02,8.2,52),"#fff")+flat(.2,7.3,1,1.8,1,"#4d8cf0",'opacity=".7"')+box(1.8,6.5,.9,.4,b+14,C.white,b)+plant(.4,6.5,b)+plant(.4,9.4,b);
+ [[3.8,6.7],[8.5,6.7],[3.8,9.2],[8.5,9.2]].forEach(p=>s+=box(p[0],p[1],.35,.35,b+WH,C.white,b));s+=box(4.8,9,1.6,.4,b+9,C.seat,b)+box(6.8,9,1.6,.4,b+9,C.seat,b)+plant(3.4,7.9,b)+plant(8.9,7.9,b);
+ s+=toilets(9.6,6.6,b)+w.front;
+ return s;}
+function f2(){const b=H,w=walls(1);let s=shell(1);
+ s+=shelf(.3,.2,2.4,b)+shelf(3.1,.2,2.4,b)+shelf(.3,1.5,2,b)+shelf(3.3,1.5,2,b)+roundTable(1.8,3,b)+roundTable(4.3,3,b);
+ [.5,1.7,2.9].forEach(y=>s+=pc(6.4,y,b)+pc(8.4,y,b));
+ s+=toilets(10,.5,b)+w.back;
+ s+=classroom(0,3.6,6.8,b)+classroom(3.6,7.4,6.8,b);
+ s+=box(8,6.7,1.5,.9,b+20,C.dark,b)+wallY(7.61,8.05,9.45,b+15,4,"#fff")+chair(8.6,7.9,b,C.dark);
+ [[10.4,7.4],[11,7.1],[11.6,7.4]].forEach(p=>s+=disc(p[0],p[1],b+14,.3,"#ff5c70",'stroke="#fff" stroke-width="2"'));s+=disc(11,7.9,b+8,.42,"#8d6bff",'stroke="#fff" stroke-width="2"')+disc(12.3,7,b+26,.3,"#ffc857");
+ [[8.2,9],[9.2,9],[10.2,9],[11.2,9]].forEach(p=>s+=chair(p[0],p[1],b,C.seat));
+ s+=w.front+lockers(.2,4.05,3,b);
+ return s;}
+function f3(){const b=2*H,w=walls(2);let s=shell(2);
+ s+=wallX(.05,2.2,7.8,b+30,84,"url(#gScr)",'stroke="#cfe0ff" stroke-width="2"');
+ const q=P(0,6.7,b+66);s+=`<text transform="matrix(.894 -.447 0 1 ${q[0].toFixed(1)} ${q[1].toFixed(1)})" fill="#fff" font-size="16" font-weight="800">IT FEST 2026</text>`;
+ [[.7,2],[8,9.3]].forEach(c=>{s+=wallX(.1,c[0],c[1],b+14,108,"url(#gCur)");for(let y=c[0]+.15;y<c[1];y+=.2)s+=ln(P(.1,y,b+14),P(.1,y,b+122),"rgba(0,0,0,.28)");});
+ s+=box(.4,1,3.4,8,b+14,C.stage,b)+flat(1,2,2.4,6,b+14,"rgba(255,236,170,.4)");
+ [2.2,4,6,7.8].forEach((y,i)=>{s+=box(.9,y,.3,.3,b+128,C.dark,b+120)+poly([P(1,y,b+120),P(1.3,y,b+120),P(2.9,y+.8,b+14),P(1.9,y-.8,b+14)],"url(#gBeam)",`class="beam" style="animation-delay:${-i}s"`);});
+ for(let i=0;i<6;i++){const x=4.9+i*.65,z=i*3;[[.8,3.2],[6,3.2]].forEach(r=>{s+=box(x,r[0],.35,r[1],b+z+7,C.seat,b)+box(x+.28,r[0],.07,r[1],b+z+19,C.seat,b+z+7);});}
+ /* step-free ramp from the aisle up to the stage */
+ s+=poly([P(3.8,4.4,b+14),P(4.8,4.4,b),P(4.8,5.6,b),P(3.8,5.6,b+14)],"url(#rampG)",'stroke="#fff"');
+ s+=part(9,0,9,4,b)+part(9,6,9,10,b)+classroom(9,13,1,b,true)+w.back+toilets(9.4,6.6,b)+w.front;
+ return s;}
+
+/* ---------- route geometry ---------- */
+const legD=a=>a.map((p,i)=>(i?"L":"M")+P(p[0],p[1],p[2]).map(v=>v.toFixed(1)).join(" ")).join("");
+function headPts(r){
+ const z=r[1]*H;
+ if(r[0]==="entrance")return[[.5,8.2,0],[2,8.2,0,1],[4,8.2,0],[4,7.3,0],[7.2,7.3,0,1],[7.2,8.6,0],[6.4,8.6,0],[6.4,5,0,1]];
+ const a=anchor(r),d=doorX(r),back=r[5]<4,inY=back?3.45:6.55;
+ return[[a[0]+.7,a[1],z],[a[0]+.7,inY,z],[d,inY,z],[d,5,z,1]];
+}
+function buildLegs(id,rid){
+ const r=room(rid),k=r[1],z=k*H,head=headPts(r),last=head[head.length-1];
+ const end=(x,y)=>[[x,5,2*H],[4.8,5,2*H,1],STAGE.concat(1)];
+ if(id==="walk")return[{f:2,seg:0,p:head},{f:2,seg:1,p:[last,[4.8,5,2*H],STAGE.concat(1)]}];
+ if(id==="stairs"){
+  const L=[{f:k,seg:0,p:head},{f:k,seg:0,p:[last,[12.6,5,z,1],[12.6,k?8.6:7.2,z],[k?15.8:13.2,k?8.6:7.2,z,1]]}];
+  if(k===0)L.push({f:null,k:"stairs",seg:1,p:[[13.2,7.2,0],[15.8,7.2,H]]},{f:1,seg:1,p:[[15.8,7.2,H],[15.8,8.6,H,1]]});
+  L.push({f:null,k:"stairs",seg:1,p:[[15.8,8.6,H],[13.2,8.6,2*H]]},{f:2,seg:1,p:[[13.2,8.6,2*H]].concat([[12.6,8.6,2*H],[12.6,5,2*H,1]],end(11).slice(1))});
+  return L;
+ }
+ return[{f:k,seg:0,p:head},{f:k,k:"call",seg:1,p:[last,[EX,5,z,1],[EX,3.7,z]]},
+  {f:k,k:"enter",seg:2,d:1100,p:[[EX,3.7,z],[EX,2.4,z]]},{f:k,k:"hold",seg:2,d:900,p:[[EX,2.4,z],[EX,2.4,z]]},
+  {f:null,k:"ride",seg:2,d:2000*(2-k),p:[[EX,2.4,z],[EX,2.4,2*H]]},
+  {f:2,k:"hold",seg:2,d:900,p:[[EX,2.4,2*H],[EX,2.4,2*H]]},{f:2,k:"exit",seg:2,d:1100,p:[[EX,2.4,2*H],[EX,3.7,2*H]]},
+  {f:2,seg:2,p:[[EX,3.7,2*H],[EX,5,2*H,1],[4.8,5,2*H,1],STAGE.concat(1)]}];
+}
+/* simulated walking-time estimate; from the School Entrance the official task times are kept: stairs 4 min, elevator 6 min */
+function routesFor(rid){
+ const r=room(rid),k=r[1];
+ if(rid==="stage")return[];
+ const mk=(id,key,icon,segs)=>({id,key,icon,segs});
+ if(k===2){const far=doorX(r)>10;return[mk("walk","rWalk","🚶",[["out",1],["toStage",far?2:1]])];}
+ const near=Math.abs(14-doorX(r))<=5?1:2,ent=rid==="entrance";
+ const a=ent?2:near,lead=ent?"enter":"out";
+ return[mk("stairs","rStairs","🪜",[[lead,a],["climb",ent?2:2-k]]),
+        mk("lift","rLift","🛗",[[lead,a],["toLift",1],["ride",ent?3:3-k]])];
+}
+const stepText=(code,rid)=>{
+ const T=I18N[lang],r=room(rid),k=r[1],back=r[5]<4,east=k<2;
+ const turn=(back===east)?T.left:T.right;
+ const t=T.seg2[code].replace("{room}",T[r[2]]),d=T.dir2[code].replace("{room}",T[r[2]]).replace("{turn}",turn).replace("{f}",k+1);
+ return[t,d];
+};
+const pin=(x,y,z,txt,cls,loc)=>{const w=txt.length*6.3+22,p=P(x,y,z);return `<g class="pn ${cls}" ${loc?`data-loc="${loc}"`:""} transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><path d="M-6 -10L0 0L6 -10Z"/><rect x="${(-w/2).toFixed(1)}" y="-36" width="${w.toFixed(1)}" height="26" rx="13"/><text y="-18.5" text-anchor="middle">${txt}</text></g>`;};
+const tag=(k,t)=>{const p=P(GW,0,k*H);return `<g class="ft ${focus===k?"on":""}" transform="translate(${(p[0]+14).toFixed(1)} ${p[1].toFixed(1)})" onclick="setFloor(${k})"><path d="M-14 0H0" stroke="rgba(120,170,255,.6)"/><rect y="-17" width="134" height="34" rx="17"/><circle cx="17" r="11"/><text x="17" y="4.5" text-anchor="middle">${k+1}</text><text x="36" y="5">${t}</text></g>`;};
+
+const leaves=(y,x0,x1,z,h,d,fill,ex="")=>{const m=(x0+x1)/2,w=(x1-x0)/2,g=Math.min(d,.97)*w;return wallY(y,x0,m-g,z,h,fill,ex)+wallY(y,m+g,x1,z,h,fill,ex);};
+/* two stair flights in the east wing and the glass elevator shaft through all three floors */
+function conn(st){
+ const ok=st.lift,zt=2*H+WH,ed='stroke="#cfe3ff" stroke-width="1.2"',rail=(a,b)=>`<polyline points="${pt([a,b])}" stroke="#e3efff" stroke-width="2" fill="none"/>`;
+ let s="";
+ for(let i=0;i<14;i++){const top=(i+1)*H/14;s+=box(13.2+i*2.6/14,6.8,.2,.8,top,C.step,top-7);}
+ s+=rail(P(13.2,7.6,24),P(15.8,7.6,H+24));
+ for(let i=13;i>=0;i--){const top=H+(14-i)*H/14;s+=box(13.2+i*2.6/14,8.2,.2,.8,top,C.step,top-7);}
+ s+=rail(P(15.8,9,H+24),P(13.2,9,2*H+24));
+ if(st.closed)[[13.1,6.7,7.7,14],[15.9,8.1,9.1,H+14]].forEach(c=>{s+=wallX(c[0],c[1],c[2],c[3],14,"url(#tape)",'stroke="#fff"')+`<text x="${P(c[0],c[1]+.5,c[3]+40)[0]}" y="${P(c[0],c[1]+.5,c[3]+40)[1]}" font-size="22" text-anchor="middle">🚧</text>`;});
+ const gl=ok?"url(#gGlass)":"rgba(255,107,122,.3)";
+ s+=poly([P(13.6,3,0),P(15,3,0),P(15,3,zt),P(13.6,3,zt)],gl,ed)+poly([P(15,1.7,0),P(15,3,0),P(15,3,zt),P(15,1.7,zt)],gl,ed)+flat(13.6,1.7,1.4,1.3,zt,"#dbe8ff");
+ if(!ok)s+=`<text x="${P(EX,3,70)[0]}" y="${P(EX,3,70)[1]}" font-size="24" text-anchor="middle">⛔</text>`;
+ return s;
+}
+
+let focus=-1,vb=[0,0,860,1220],raf=0;
+function tweenView(to){cancelAnimationFrame(raf);const from=vb.slice(),t0=performance.now();
+ const step=t=>{const u=Math.min(1,(t-t0)/650),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;vb=from.map((v,i)=>v+(to[i]-v)*e);$("map").setAttribute("viewBox",vb.map(v=>v.toFixed(1)).join(" "));if(u<1)raf=requestAnimationFrame(step);};
+ raf=requestAnimationFrame(step);}
+function setFloor(k){
+ focus=k;
+ document.querySelectorAll(".fsel button").forEach(b=>b.classList.toggle("on",+b.dataset.f===k));
+ [0,1,2].forEach(j=>{const g=$("fl"+j);g.style.opacity=(k<0||k===j)?1:.12;g.style.pointerEvents=(k<0||k===j)?"auto":"none";});
+ document.querySelectorAll(".ft").forEach((e,i)=>e.classList.toggle("on",i===k));
+ tweenView(k<0?[0,0,860,1220]:[0,OY-k*H-150,860,540]);
+}
+function buildMap(){
+ $("map").innerHTML=DEFS+[f1,f2,f3].map((f,k)=>`<g class="fl" id="fl${k}" data-k="${k}">${f()}<g id="rg${k}"></g></g>`).join("")+'<g id="cv"></g><g id="cab"></g><g id="cvr"></g><g id="vis" opacity="0"><circle class="vring" r="16"/><circle r="12" fill="#0a2a66" stroke="#fff" stroke-width="2.5"/><text id="vtxt" y="5.5" text-anchor="middle" font-size="14">🚶</text></g><g id="cabo"></g><g id="lb"></g>';
+ $("map").addEventListener("click",e=>{const l=e.target.closest(".pn[data-loc],.rm");if(l&&(l.classList.contains("pn")||focus>=0)){setOrigin(l.dataset.loc);return;}const g=e.target.closest(".fl");if(g&&focus<0)setFloor(+g.dataset.k);});
+ document.querySelectorAll(".fsel button").forEach(b=>b.addEventListener("click",()=>setFloor(+b.dataset.f)));
+}
+
+function setOrigin(id){
+ if(!room(id))return;
+ origin=id;curRoute=undefined;vis.nav=false;
+ render();setFloor(-1);
+}
+function render(){
+  const T=I18N[lang],st=state();
+  const {out,best}=solve(st),here=origin==="stage";
+  [["w1","noStairs"],["w2","lift"],["w3","closed"]].forEach(([w,i])=>{const on=$(i).checked;$(w).classList.toggle("on",on);$(w).querySelector("em").textContent=on?T.on:T.off;});
+  $("locs").innerHTML=[0,1,2].map(k=>`<h4>${T["f"+(k+1)]}</h4><div class="lg">${ROOMS.filter(r=>r[1]===k).map(r=>`<button type="button" data-loc="${r[0]}" class="${r[0]===origin?"on":""}" aria-pressed="${r[0]===origin}">${r[3]} ${T[r[2]]}</button>`).join("")}</div>`).join("");
+  const from=`${T[room(origin)[2]]} → ${T.stage}`;
+  $("result").innerHTML=here
+   ?`<div class="res ok"><span style="font-size:30px">🎤</span><div><h3>${T.here}</h3><div>${T.hereB}</div></div></div>`
+   :best
+   ?`<div class="res ok"><span style="font-size:30px">✅</span><div><h3>${T.okT}: ${from}</h3><div>${T[best.r.key]} · <small>${T.estNote}</small></div></div><div class="big">${best.total}<small>${T.min}</small></div></div>`
+   :`<div class="res no"><span style="font-size:30px">⛔</span><div><h3>${T.noT}</h3><div>${T.noS}</div><ul>${out.map(x=>`<li><b>${T[x.r.key]}:</b> ${x.why.map(w=>T[w]).join("; ")}</li>`).join("")}</ul></div></div>`;
+  $("routes").innerHTML=out.map(x=>{
+    const isBest=best&&best.r===x.r;
+    const pill=isBest?`<span class="pill g1">${T.best}</span>`:x.ok?`<span class="pill a">${T.avail}</span>`:`<span class="pill r">${T.unav}</span>`;
+    const steps=x.r.segs.map((s,i)=>{const t=stepText(s[0],origin);return`<li><span class="n">${i+1}</span><div><b>${t[0]}</b><p>${t[1]}</p></div><time>${s[1]} ${T.min}</time></li>`;}).join("");
+    const why=x.ok?"":`<ul class="why">${x.why.map(w=>`<li>${T[w]}</li>`).join("")}</ul>`;
+    return`<article class="glass rc ${isBest?"best":""} ${x.ok?"":"out"}"><div class="rh"><span class="ri">${x.r.icon}</span><div><h3>${T[x.r.key]}</h3>${pill}</div><div class="rt">${x.total}<small>${T.min}</small></div></div><ol class="tl">${steps}</ol><div class="tot"><span>${T.total}</span><span>${x.total} ${T.min}</span></div>${why}</article>`;
+  }).join("");
+  drawRoutes(best,out,st);
+  extras(st,out,best);
+}
+
+function drawRoutes(best,out,st){
+ const T=I18N[lang],g=["","",""];let cvr="",num=0;
+ $("cv").innerHTML=conn(st);
+ out.slice().sort((a,b)=>(best&&best.r===a.r)-(best&&best.r===b.r)).forEach(x=>{
+  const isB=best&&best.r===x.r;
+  buildLegs(x.r.id,origin).forEach(l=>{if(l.k==="hold")return;const d=legD(l.p);
+   const h=isB?`<path d="${d}" fill="none" stroke="#2f8bff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".75" filter="url(#glow)"/><path d="${d}" fill="none" stroke="#1668e0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="flow" d="${d}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 22" stroke-linecap="round" stroke-linejoin="round"/>`
+    :`<path d="${d}" fill="none" stroke="${x.ok?"#3d7fe0":"#e5485a"}" stroke-width="2.5" stroke-dasharray="${x.ok?"7 7":"2 8"}" stroke-linecap="round" opacity=".6"/>`;
+   if(l.f===null)cvr+=h;else g[l.f]+=h;});
+ });
+ if(best)buildLegs(best.r.id,origin).forEach(l=>l.p.forEach(p=>{if(p[3]){num++;const q=P(p[0],p[1],p[2]+3);g[l.f===null?2:l.f]+=`<g class="wp" transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)})"><circle r="9"/><text y="4">${num}</text></g>`;}}));
+ ROOMS.forEach(r=>{const a=anchor(r),on=r[0]===origin||r[0]==="stage";
+  g[r[1]]+=pin(a[0],a[1],r[1]*H+(r[5]<4?52:34),r[3]+" "+T[r[2]],on?"on":"",r[0]);});
+ const bad=id=>out.some(x=>x.r.id===id&&!x.ok);
+ g[0]+=pin(15,9,30,"🪜 "+T.stairs,(best&&best.r.id==="stairs"?"on ":"")+(bad("stairs")||st.closed?"bad":""))
+      +pin(15.2,2.4,170,"🛗 "+T.elevator,(best&&best.r.id==="lift"?"on ":"")+(!st.lift?"bad":""));
+ [0,1,2].forEach(f=>$("rg"+f).innerHTML=g[f]);
+ $("cvr").innerHTML=cvr;
+ $("lb").innerHTML=[0,1,2].map(k=>tag(k,T["f"+(k+1)])).join("");
+}
+
+
+/* ===== Control center · Accessibility Guardian · visitor · demo (all rule-based, simulated conditions) ===== */
+Object.assign(I18N.en,{stT:"Live Building Status",sim:"Simulated",corr:"Corridors",stOk:"Operational",stDown:"Out of service",stClosed:"Closed",stOpen:"Open",stUnused:"Open · not used (step-free)",corrClear:"Clear",corrOne:"One route only",corrNone:"No accessible route",
+ setT:"Smart Route Settings",d1:"Excludes every route that has steps",d2:"Switch off to simulate a broken elevator",d3:"Simulates a temporary closure of the stairs",floorsT:"Floor Selector",
+ whatT:"What-If Simulator",sc0:"Normal day",sc1:"Elevator stops working",sc2:"Stairs become closed",sc3:"Visitor needs step-free route",sc4:"Both routes unavailable",
+ actT:"Quick Actions",recalc:"⟳ Recalculate Route",reset:"↺ Reset Settings",twin:"Digital Twin of the building · simulated",
+ riT:"Route Information",riTime:"total time",riFloors:"floors visited",riTurns:"turns",riSteps:"steps",riNone:"No route to show — see the notification and the Guardian.",
+ navStart:"▶ Start Navigation",navStop:"■ Stop Navigation",navNote:"Simulated visitor · 1 min = 3 s",
+ gT:"AI Accessibility Guardian",gSub:"Transparent rule-based checks — no machine learning, no real sensors",gYes:"✔ Suitable for step-free travel",gNo:"⚠ Not step-free: this route contains stairs",gNone:"✕ No accessible route available",
+ gc1:"Step-free path",g1ok:"Ramp and elevator only — no steps on the whole path.",g1warn:"The Hall → Stage part uses stairs, which is not suitable for wheelchairs or strollers.",
+ gc2:"Equipment status",g2lift:"Elevator is working (simulated status).",g2stairs:"Stair passage is open (simulated status).",gc3:"Entrance → Hall",g3:"A ramp gives a step-free entry for every visitor.",
+ gc4:"Official time",g4:"Total {t} min — matches the task data.",gc5:"Step-free alternative",gAltOk:"Available: elevator route, 6 min.",gAltNo:"Not available right now (elevator out of service).",
+ gRules:"Show the decision rules",r1:"Rule 1 — IF step-free mode is ON → remove the stairs route (it has steps).",r2:"Rule 2 — IF the stair passage is closed → remove the stairs route. IF the elevator is not working → remove the elevator route.",r3:"Rule 3 — choose the remaining route with the smallest total time. If none remains, explain why for each route.",
+ whyT:"Why did SmartPath choose this route?",whyAvail:"available",whyExcl:"excluded",whyBoth:"Both routes are available, so the faster one wins: {a} min < {b} min.",whyOne:"Only this route is still available, so it is chosen.",whyNone:"Every route is excluded, so no route can be recommended.",whyRules:"Rule-based logic · the same rules as in the Guardian.",
+ cmpT:"Live Route Comparison",cmpTime:"Time",cmpAcc:"Step-free",yes:"Yes",no:"No",
+ demoT:"Judge Demo Mode",demoNote:"Runs the official test cases and checks every result automatically",demoRun:"▶ Run all scenarios",demoNext:"⏭ Next",demoStop:"■ Stop",demoIdle:"Press “Run all scenarios” or pick a scenario.",demoExp:"Expected",demoAct:"Actual",demoNone:"no route",demoSum:"{n}/{m} scenarios passed",
+ demoSc:["Default settings","Step-free mode","Step-free + elevator off","Step-free off again","Stairs closed","Stairs closed + elevator off"],
+ nElevT:"Elevator out of service",nElevB:"Simulated condition: the step-free route is unavailable.",nStairT:"Stairs closed",nStairB:"Simulated condition: the stair passage is blocked for everyone.",nStepT:"Step-free mode on",nStepB:"The stairs route is excluded because it has steps.",nNoneT:"No accessible route",nNoneB:"Every route is blocked — reasons are shown in the Guardian.",nBackT:"Route available again",nBackB:"Recommended: {t} min.",nRecalcT:"Route recalculated",nRecalcB:"{r} · {t} min · {c}",nResetT:"Settings reset",nResetB:"Defaults: step-free OFF, elevator ON, stairs closed OFF.",nArrT:"Arrived",nArrB:"You have reached the Stage."});
+Object.assign(I18N.ru,{stT:"Состояние здания",sim:"Симуляция",corr:"Коридоры",stOk:"Работает",stDown:"Не работает",stClosed:"Закрыта",stOpen:"Открыта",stUnused:"Открыта · не используется (без ступеней)",corrClear:"Свободны",corrOne:"Только один путь",corrNone:"Нет доступного пути",
+ setT:"Умные настройки маршрута",d1:"Исключает все маршруты со ступенями",d2:"Выключите, чтобы смоделировать поломку лифта",d3:"Моделирует временное закрытие лестницы",floorsT:"Выбор этажа",
+ whatT:"Симулятор «Что если?»",sc0:"Обычный день",sc1:"Лифт перестал работать",sc2:"Лестница закрыта",sc3:"Посетителю нужен путь без ступеней",sc4:"Оба маршрута недоступны",
+ actT:"Быстрые действия",recalc:"⟳ Пересчитать маршрут",reset:"↺ Сбросить настройки",twin:"Цифровой двойник здания · симуляция",
+ riT:"Информация о маршруте",riTime:"общее время",riFloors:"этажа посещено",riTurns:"поворотов",riSteps:"шагов",riNone:"Маршрута нет — смотрите уведомление и Хранителя.",
+ navStart:"▶ Начать навигацию",navStop:"■ Остановить навигацию",navNote:"Симуляция посетителя · 1 мин = 3 с",
+ gT:"ИИ-Хранитель доступности",gSub:"Прозрачные проверки по правилам — без машинного обучения и реальных датчиков",gYes:"✔ Подходит для пути без ступеней",gNo:"⚠ Не без ступеней: на маршруте есть лестница",gNone:"✕ Доступного маршрута нет",
+ gc1:"Путь без ступеней",g1ok:"Только пандус и лифт — на всём пути нет ступеней.",g1warn:"Участок «холл → сцена» идёт по лестнице — это не подходит для колясок.",
+ gc2:"Состояние оборудования",g2lift:"Лифт работает (смоделированный статус).",g2stairs:"Проход по лестнице открыт (смоделированный статус).",gc3:"Вход → холл",g3:"Пандус обеспечивает вход без ступеней для всех посетителей.",
+ gc4:"Официальное время",g4:"Всего {t} мин — совпадает с данными задания.",gc5:"Альтернатива без ступеней",gAltOk:"Доступна: путь через лифт, 6 мин.",gAltNo:"Сейчас недоступна (лифт не работает).",
+ gRules:"Показать правила решения",r1:"Правило 1 — ЕСЛИ включён режим без ступеней → исключить маршрут по лестнице (на нём есть ступени).",r2:"Правило 2 — ЕСЛИ проход по лестнице закрыт → исключить маршрут по лестнице. ЕСЛИ лифт не работает → исключить маршрут через лифт.",r3:"Правило 3 — выбрать из оставшихся маршрут с наименьшим общим временем. Если маршрутов нет — объяснить причину по каждому.",
+ whyT:"Почему SmartPath выбрал этот маршрут?",whyAvail:"доступен",whyExcl:"исключён",whyBoth:"Оба маршрута доступны, поэтому выбран более быстрый: {a} мин < {b} мин.",whyOne:"Доступен только этот маршрут, поэтому он и выбран.",whyNone:"Все маршруты исключены, поэтому рекомендовать нечего.",whyRules:"Логика по правилам · те же правила, что у Хранителя.",
+ cmpT:"Сравнение маршрутов",cmpTime:"Время",cmpAcc:"Без ступеней",yes:"Да",no:"Нет",
+ demoT:"Демо-режим для жюри",demoNote:"Запускает официальные проверки и сам сверяет каждый результат",demoRun:"▶ Запустить все сценарии",demoNext:"⏭ Далее",demoStop:"■ Стоп",demoIdle:"Нажмите «Запустить все сценарии» или выберите сценарий.",demoExp:"Ожидалось",demoAct:"Получено",demoNone:"нет пути",demoSum:"Пройдено {n}/{m} сценариев",
+ demoSc:["Настройки по умолчанию","Режим без ступеней","Без ступеней + лифт выкл.","Без ступеней снова выкл.","Лестница закрыта","Лестница закрыта + лифт выкл."],
+ nElevT:"Лифт не работает",nElevB:"Смоделированное условие: путь без ступеней недоступен.",nStairT:"Лестница закрыта",nStairB:"Смоделированное условие: проход по лестнице закрыт для всех.",nStepT:"Включён режим без ступеней",nStepB:"Маршрут по лестнице исключён: на нём есть ступени.",nNoneT:"Нет доступного пути",nNoneB:"Все маршруты закрыты — причины показаны в Хранителе.",nBackT:"Путь снова доступен",nBackB:"Рекомендуется: {t} мин.",nRecalcT:"Маршрут пересчитан",nRecalcB:"{r} · {t} мин · {c}",nResetT:"Настройки сброшены",nResetB:"По умолчанию: без ступеней ВЫКЛ, лифт ВКЛ, лестница закрыта ВЫКЛ.",nArrT:"Вы прибыли",nArrB:"Вы дошли до сцены."});
+Object.assign(I18N.kk,{stT:"Ғимарат күйі",sim:"Симуляция",corr:"Дәліздер",stOk:"Жұмыс істеп тұр",stDown:"Жұмыс істемейді",stClosed:"Жабық",stOpen:"Ашық",stUnused:"Ашық · қолданылмайды (баспалдақсыз)",corrClear:"Бос",corrOne:"Тек бір жол",corrNone:"Қолжетімді жол жоқ",
+ setT:"Ақылды бағыт параметрлері",d1:"Баспалдағы бар барлық бағытты алып тастайды",d2:"Лифт бұзылуын модельдеу үшін өшіріңіз",d3:"Баспалдақтың уақытша жабылуын модельдейді",floorsT:"Қабатты таңдау",
+ whatT:"«Не болса?» симуляторы",sc0:"Қалыпты күн",sc1:"Лифт жұмыс істемей қалды",sc2:"Баспалдақ жабылды",sc3:"Келушіге баспалдақсыз жол керек",sc4:"Екі бағыт та қолжетімсіз",
+ actT:"Жылдам әрекеттер",recalc:"⟳ Бағытты қайта есептеу",reset:"↺ Параметрлерді қалпына келтіру",twin:"Ғимараттың сандық егізі · симуляция",
+ riT:"Бағыт туралы ақпарат",riTime:"жалпы уақыт",riFloors:"қабат",riTurns:"бұрылыс",riSteps:"қадам",riNone:"Бағыт жоқ — хабарландыру мен Сақшыны қараңыз.",
+ navStart:"▶ Навигацияны бастау",navStop:"■ Навигацияны тоқтату",navNote:"Симуляцияланған келуші · 1 мин = 3 с",
+ gT:"ЖИ қолжетімділік сақшысы",gSub:"Ережелерге негізделген ашық тексерулер — машиналық оқыту да, нақты датчиктер де жоқ",gYes:"✔ Баспалдақсыз жүруге жарамды",gNo:"⚠ Баспалдақсыз емес: бағытта баспалдақ бар",gNone:"✕ Қолжетімді бағыт жоқ",
+ gc1:"Баспалдақсыз жол",g1ok:"Тек пандус пен лифт — бүкіл жолда баспалдақ жоқ.",g1warn:"«Холл → сахна» учаскесі баспалдақпен өтеді — арбаға жарамайды.",
+ gc2:"Жабдық күйі",g2lift:"Лифт жұмыс істеп тұр (симуляцияланған күй).",g2stairs:"Баспалдақ өтпесі ашық (симуляцияланған күй).",gc3:"Кіреберіс → холл",g3:"Пандус барлық келушіге баспалдақсыз кіруге мүмкіндік береді.",
+ gc4:"Ресми уақыт",g4:"Барлығы {t} мин — тапсырма деректеріне сәйкес.",gc5:"Баспалдақсыз балама",gAltOk:"Қолжетімді: лифт арқылы, 6 мин.",gAltNo:"Қазір қолжетімсіз (лифт жұмыс істемейді).",
+ gRules:"Шешім ережелерін көрсету",r1:"1-ереже — ЕГЕР баспалдақсыз режим қосулы болса → баспалдақ бағытын алып тастау (онда баспалдақ бар).",r2:"2-ереже — ЕГЕР баспалдақ өтпесі жабық болса → баспалдақ бағытын алып тастау. ЕГЕР лифт жұмыс істемесе → лифт бағытын алып тастау.",r3:"3-ереже — қалғандарының ішінен жалпы уақыты ең аз бағытты таңдау. Ештеңе қалмаса — әр бағыт бойынша себебін түсіндіру.",
+ whyT:"SmartPath бұл бағытты неге таңдады?",whyAvail:"қолжетімді",whyExcl:"алынып тасталды",whyBoth:"Екі бағыт та қолжетімді, сондықтан жылдамы таңдалды: {a} мин < {b} мин.",whyOne:"Тек осы бағыт қолжетімді, сондықтан ол таңдалды.",whyNone:"Барлық бағыт алынып тасталды, ұсынатын ештеңе жоқ.",whyRules:"Ережеге негізделген логика · Сақшымен бірдей ережелер.",
+ cmpT:"Бағыттарды салыстыру",cmpTime:"Уақыт",cmpAcc:"Баспалдақсыз",yes:"Иә",no:"Жоқ",
+ demoT:"Қазылар үшін демо режимі",demoNote:"Ресми тексерулерді іске қосып, әр нәтижені автоматты түрде салыстырады",demoRun:"▶ Барлық сценарийді іске қосу",demoNext:"⏭ Келесі",demoStop:"■ Тоқтату",demoIdle:"«Барлық сценарийді іске қосу» батырмасын басыңыз немесе сценарий таңдаңыз.",demoExp:"Күтілгені",demoAct:"Нәтиже",demoNone:"жол жоқ",demoSum:"{n}/{m} сценарий өтті",
+ demoSc:["Әдепкі параметрлер","Баспалдақсыз режим","Баспалдақсыз + лифт өшірулі","Баспалдақсыз қайта өшірулі","Баспалдақ жабық","Баспалдақ жабық + лифт өшірулі"],
+ nElevT:"Лифт жұмыс істемейді",nElevB:"Симуляцияланған жағдай: баспалдақсыз жол қолжетімсіз.",nStairT:"Баспалдақ жабық",nStairB:"Симуляцияланған жағдай: баспалдақ өтпесі барлығына жабық.",nStepT:"Баспалдақсыз режим қосулы",nStepB:"Баспалдақ бағыты алынып тасталды: онда баспалдақ бар.",nNoneT:"Қолжетімді жол жоқ",nNoneB:"Барлық бағыт жабық — себептері Сақшыда көрсетілген.",nBackT:"Жол қайта қолжетімді",nBackB:"Ұсынылады: {t} мин.",nRecalcT:"Бағыт қайта есептелді",nRecalcB:"{r} · {t} мин · {c}",nResetT:"Параметрлер қалпына келді",nResetB:"Әдепкі: баспалдақсыз ӨШІРУЛІ, лифт ҚОСУЛЫ, баспалдақ жабық ӨШІРУЛІ.",nArrT:"Жеттіңіз",nArrB:"Сіз сахнаға жеттіңіз."});
+
+Object.assign(I18N.en,{noT:"No accessible route available.",g1ok:"Flat floors and the elevator only — no steps on the whole path.",g3:"The entrance and the Hall are on the same floor, with no steps.",navNote:"Simulated visitor · 1 min = 5 s",
+ dir:["Enter, follow the main corridor and turn into the Hall on the ground floor","Climb the stairs from the 1st to the 3rd floor, then go to the Stage","Walk from the Hall to the elevator and wait for the cab","Doors open: step in, ride from the 1st to the 3rd floor, step out and follow the aisle to the Stage"],
+ ph1:"Elevator arriving at the 1st floor",ph2:"Doors open",ph3:"Entering the elevator",ph4:"Doors closing",ph5:"Riding to the 3rd floor",ph6:"Doors opening on the 3rd floor",ph7:"Exiting the elevator",ph8:"Walking to the Stage"});
+Object.assign(I18N.ru,{noT:"Доступного маршрута нет.",g1ok:"Только ровный пол и лифт — на всём пути нет ступеней.",g3:"Вход и холл находятся на одном этаже, без ступеней.",navNote:"Симуляция посетителя · 1 мин = 5 с",
+ dir:["Войдите, пройдите по главному коридору и поверните в холл на первом этаже","Поднимитесь по лестнице с 1-го на 3-й этаж и пройдите к сцене","Пройдите из холла к лифту и дождитесь кабины","Двери откроются: войдите, поднимитесь с 1-го на 3-й этаж, выйдите и пройдите по проходу к сцене"],
+ ph1:"Лифт подъезжает на 1 этаж",ph2:"Двери открыты",ph3:"Вход в лифт",ph4:"Двери закрываются",ph5:"Подъём на 3 этаж",ph6:"Двери открываются на 3 этаже",ph7:"Выход из лифта",ph8:"Путь к сцене"});
+Object.assign(I18N.kk,{noT:"Қолжетімді маршрут жоқ.",g1ok:"Тек тегіс еден мен лифт — бүкіл жолда баспалдақ жоқ.",g3:"Кіреберіс пен холл бір қабатта, баспалдақсыз.",navNote:"Симуляцияланған келуші · 1 мин = 5 с",
+ dir:["Кіріп, негізгі дәліз бойымен жүріп, бірінші қабаттағы холлға бұрылыңыз","Баспалдақпен 1-қабаттан 3-қабатқа көтеріліп, сахнаға барыңыз","Холлдан лифтке барып, кабинаны күтіңіз","Есік ашылады: кіріңіз, 1-қабаттан 3-қабатқа көтеріліңіз, шығып, өтпе жолмен сахнаға барыңыз"],
+ ph1:"Лифт 1-қабатқа келіп жатыр",ph2:"Есік ашық",ph3:"Лифтке кіру",ph4:"Есік жабылуда",ph5:"3-қабатқа көтерілу",ph6:"3-қабатта есік ашылуда",ph7:"Лифттен шығу",ph8:"Сахнаға қарай жүру"});
+Object.assign(I18N.en,{sport:"Sports Hall",cafe:"Cafeteria",ward:"Wardrobe",entrance:"School Entrance",hall:"Main Hall",wc:"Restrooms",library:"Library",lab:"Computer Lab",class1:"Classroom 201",class2:"Classroom 202",class3:"Classroom 301",music:"Music Room",stage:"Stage",
+ rWalk:"Same-floor route",left:"left",right:"right",locT:"Where are you now?",locHint:"Choose a location (or tap its name on the map)",here:"You are already at the Stage",hereB:"Choose another location to see a route.",
+ estNote:"Times are simulated estimates, not live data.",
+ seg2:{enter:"School Entrance → Main Hall",out:"{room} → corridor",climb:"Stairs → Stage",toLift:"Corridor → Elevator",ride:"Elevator → Stage",toStage:"Corridor → Stage"},
+ dir2:{enter:"Enter through the glass doors, cross the Main Hall and join the main corridor towards the east wing",out:"Leave {room} through its door and turn {turn} into the main corridor",climb:"Walk to the east staircase, climb from floor {f} to floor 3, then follow the corridor west to the Stage",toLift:"Follow the corridor to the elevator in the east wing and wait for the cab",ride:"Ride from floor {f} to floor 3, then follow the corridor west and use the ramp onto the Stage",toStage:"Follow the 3rd-floor corridor to the Stage and use the ramp"},
+ ph1:"Elevator arriving at floor {f}",ph5:"Riding to floor 3",
+ g3:"Corridors are flat and every room door opens onto them without steps.",gAltOk:"Available: elevator route, {t} min.",g4:"Total {t} min — matches the task data.",g4e:"About {t} min — a simulated estimate.",gWalk:"Same floor: no stairs or elevator needed; a ramp leads onto the Stage."});
+Object.assign(I18N.ru,{sport:"Спортзал",cafe:"Столовая",ward:"Гардероб",entrance:"Вход в школу",hall:"Большой холл",wc:"Туалеты",library:"Библиотека",lab:"Компьютерный класс",class1:"Класс 201",class2:"Класс 202",class3:"Класс 301",music:"Музыкальный класс",stage:"Сцена",
+ rWalk:"Путь по этажу",left:"налево",right:"направо",locT:"Где вы сейчас?",locHint:"Выберите место (или нажмите на название на карте)",here:"Вы уже у сцены",hereB:"Выберите другое место, чтобы увидеть маршрут.",
+ estNote:"Время — смоделированная оценка, не данные в реальном времени.",
+ seg2:{enter:"Вход в школу → большой холл",out:"{room} → коридор",climb:"Лестница → сцена",toLift:"Коридор → лифт",ride:"Лифт → сцена",toStage:"Коридор → сцена"},
+ dir2:{enter:"Войдите через стеклянные двери, пересеките большой холл и выйдите в главный коридор к восточному крылу",out:"Выйдите из помещения «{room}» и поверните {turn} в главный коридор",climb:"Дойдите до восточной лестницы, поднимитесь с {f} этажа на 3-й и идите по коридору на запад к сцене",toLift:"Идите по коридору к лифту в восточном крыле и дождитесь кабины",ride:"Поднимитесь с {f} этажа на 3-й, идите по коридору на запад и по пандусу на сцену",toStage:"Идите по коридору 3-го этажа к сцене и поднимитесь по пандусу"},
+ ph1:"Лифт подъезжает на {f} этаж",ph5:"Подъём на 3 этаж",
+ g3:"Коридоры ровные, все двери выходят в них без ступеней.",gAltOk:"Доступна: путь через лифт, {t} мин.",g4:"Всего {t} мин — совпадает с данными задания.",g4e:"Около {t} мин — смоделированная оценка.",gWalk:"Тот же этаж: лестница и лифт не нужны, на сцену ведёт пандус."});
+Object.assign(I18N.kk,{sport:"Спортзал",cafe:"Асхана",ward:"Гардероб",entrance:"Мектеп кіреберісі",hall:"Үлкен холл",wc:"Әжетхана",library:"Кітапхана",lab:"Компьютер кабинеті",class1:"201-сынып",class2:"202-сынып",class3:"301-сынып",music:"Музыка бөлмесі",stage:"Сахна",
+ rWalk:"Қабат ішіндегі жол",left:"солға",right:"оңға",locT:"Қазір қайдасыз?",locHint:"Орынды таңдаңыз (немесе картадағы атауын басыңыз)",here:"Сіз сахнадасыз",hereB:"Бағытты көру үшін басқа орынды таңдаңыз.",
+ estNote:"Уақыт — симуляцияланған баға, нақты уақыт дерегі емес.",
+ seg2:{enter:"Мектеп кіреберісі → үлкен холл",out:"{room} → дәліз",climb:"Баспалдақ → сахна",toLift:"Дәліз → лифт",ride:"Лифт → сахна",toStage:"Дәліз → сахна"},
+ dir2:{enter:"Шыны есіктен кіріп, үлкен холл арқылы өтіп, шығыс қанатқа апаратын негізгі дәлізге шығыңыз",out:"{room} есігінен шығып, негізгі дәлізде {turn} бұрылыңыз",climb:"Шығыс баспалдаққа барып, {f}-қабаттан 3-қабатқа көтеріліңіз, дәлізбен батысқа қарай сахнаға барыңыз",toLift:"Дәлізбен шығыс қанаттағы лифтке барып, кабинаны күтіңіз",ride:"{f}-қабаттан 3-қабатқа көтеріліңіз, дәлізбен батысқа жүріп, пандуспен сахнаға шығыңыз",toStage:"3-қабат дәлізімен сахнаға барып, пандуспен көтеріліңіз"},
+ ph1:"Лифт {f}-қабатқа келіп жатыр",ph5:"3-қабатқа көтерілу",
+ g3:"Дәліздер тегіс, барлық есік оларға баспалдақсыз шығады.",gAltOk:"Қолжетімді: лифт арқылы, {t} мин.",g4:"Барлығы {t} мин — тапсырма деректеріне сәйкес.",g4e:"Шамамен {t} мин — симуляцияланған баға.",gWalk:"Бір қабат: баспалдақ пен лифт қажет емес, сахнаға пандус апарады."});
+const STEPFREE={stairs:false,lift:true,walk:true},SCN=[[0,1,0],[0,0,0],[0,1,1],[1,1,0],[0,0,1]],SEC=5000;
+const DEMO=[{s:[0,1,0],exp:["stairs",4]},{s:[1,1,0],exp:["lift",6]},{s:[1,0,0],exp:null},{s:[0,0,0],exp:["stairs",4]},{s:[0,1,1],exp:["lift",6]},{s:[0,0,1],exp:null}];
+const ICON={bad:"⛔",warn:"⚠️",info:"ℹ️",ok:"✅"};
+let prevSt=null,tl=null,curRoute=undefined,demo={i:-1,timer:0,res:[],act:null};
+const vis={t:0,nav:false,leg:-1,seg:-1,last:0};
+const cur=()=>I18N[lang];
+
+function routeStats(id){
+ const L=buildLegs(id,origin),pts=[];L.forEach((l,i)=>l.p.forEach((p,k)=>{if(i===0||k>0)pts.push(p);}));
+ let turns=0,pv=null;
+ for(let i=1;i<pts.length;i++){const dx=pts[i][0]-pts[i-1][0],dy=pts[i][1]-pts[i-1][1];if(!dx&&!dy)continue;let a=Math.atan2(dy,dx);if(pv!==null){let d=Math.abs(a-pv);if(d>Math.PI)d=2*Math.PI-d;if(d>.15)turns++;}pv=a;}
+ return{turns,floors:new Set(L.filter(l=>l.f!==null).map(l=>l.f)).size};
+}
+function buildTimeline(id){
+ const segs=routesFor(origin).find(r=>r.id===id).segs;
+ const L=buildLegs(id,origin).map(l=>{const sp=l.p.map(p=>P(p[0],p[1],p[2])),cum=[0];for(let k=1;k<sp.length;k++)cum.push(cum[k-1]+Math.hypot(sp[k][0]-sp[k-1][0],sp[k][1]-sp[k-1][1]));return{p:l.p,cum,len:cum[cum.length-1]||1,seg:l.seg,f:l.f,k:l.k,d:l.d};});
+ segs.forEach((sg,si)=>{const ls=L.filter(l=>l.seg===si),fx=ls.reduce((a,l)=>a+(l.d||0),0),fl=ls.filter(l=>!l.d).reduce((a,l)=>a+l.len,0)||1,rem=Math.max(3500,sg[1]*SEC-fx);ls.forEach(l=>{l.dur=l.d||rem*l.len/fl;});});
+ let t=0;L.forEach(l=>{l.t0=t;t+=l.dur;});return{L,total:t};
+}
+function toast(type,title,body,key){
+ const box=$("toasts");if(key&&box.querySelector&&box.querySelector(`[data-k="${key}"]`))return;
+ const d=document.createElement("div");d.className="toast "+type;d.dataset.k=key||"";
+ d.innerHTML=`<i>${ICON[type]}</i><div><b>${title}</b><span>${body}</span></div>`;d.onclick=()=>d.remove();box.appendChild(d);
+ setTimeout(()=>{d.classList.add("out");setTimeout(()=>d.remove(),420);},5200);
+ while(box.children.length>3)box.removeChild(box.children[0]);
+}
+function banner(html){const b=$("tbn"),w=$("mbox");b.innerHTML=html;[b,w].forEach((e,i)=>{e.classList.remove(i?"fx":"show");void e.offsetWidth;e.classList.add(i?"fx":"show");});}
+function markStep(si){document.querySelectorAll("#rinfo .stp").forEach(e=>{const i=+e.dataset.i;e.classList.toggle("act",i===si);e.classList.toggle("done",vis.nav&&i<si);});}
+function updateNavBtn(){const T=cur();$("navBtn").textContent=vis.nav?T.navStop:T.navStart;$("navBtn").disabled=!tl;$("navBtn").classList.toggle("run",vis.nav);}
+
+function setRoute(best){
+ const id=best?best.r.id:null;if(id===curRoute)return;
+ curRoute=id;vis.t=0;vis.leg=-1;vis.seg=-1;
+ if(!id){tl=null;vis.nav=false;vis.ph="";$("vis").setAttribute("opacity",0);$("phase").classList.remove("show");return;}
+ tl=buildTimeline(id);$("vtxt").textContent=id==="lift"?"♿":"🚶";
+}
+/* ---- elevator controller: one scripted timeline drives the cab, the doors AND the visitor ---- */
+const cab={z:2,door:0,dir:0};
+const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,cl=x=>Math.max(0,Math.min(1,x));
+function cabAt(t){ // elevator route only; z in floors, door 0=closed … 1=open
+ const L=tl.L,at=k=>L.findIndex(l=>l.k===k),c=at("call"),E=at("enter");if(c<0)return null;
+ const k0=L[c].f,T1=L[c].t0,hold=L[E+1],ride=L[E+2],top=L[E+3],ex=L[E+4],after=L[E+5];
+ if(t<T1)return null;
+ if(t<T1+3000)return{z:2+(k0-2)*ease(cl((t-T1)/3000)),door:0};
+ if(t<hold.t0)return{z:k0,door:ease(cl((t-T1-3100)/900))};
+ if(t<ride.t0)return{z:k0,door:1-ease(cl((t-hold.t0)/800))};
+ if(t<top.t0)return{z:k0+(2-k0)*ease(cl((t-ride.t0)/ride.dur)),door:0};
+ if(t<ex.t0)return{z:2,door:ease(cl((t-top.t0-100)/800))};
+ if(t<after.t0)return{z:2,door:1};
+ return{z:2,door:1-ease(cl((t-after.t0)/900))};
+}
+function parkCab(dt){ // idle rule: close the doors first, then return to Floor 3 (never moves with doors open)
+ const s=dt/1000;
+ if(cab.door>0){cab.door=Math.max(0,cab.door-s*1.1);cab.dir=0;return;}
+ const dz=2-cab.z;if(Math.abs(dz)<1e-4){cab.z=2;cab.dir=0;return;}
+ const m=Math.min(Math.abs(dz),s*.67);cab.z+=Math.sign(dz)*m;cab.dir=Math.sign(dz);
+}
+const cabin=()=>flat(13.85,1.95,.9,.9,2,"#e8f0ff")+wallY(1.95,13.85,14.75,2,42,"#5f82c6")+wallX(13.85,1.95,2.85,2,42,"#7c9ddb")+flat(13.85,1.95,.9,.9,44,"#f4f8ff")+wallY(1.95,14.05,14.55,22,14,"rgba(120,220,255,.35)");
+function drawCab(){
+ $("cab").setAttribute("transform",`translate(0 ${(-cab.z*H).toFixed(1)})`);
+ const z=cab.z*H,fl=Math.round(cab.z)+1,ar=cab.dir>0?"▲":cab.dir<0?"▼":"■";let s="";
+ [0,1,2].forEach(f=>{const d=Math.abs(cab.z-f)<.001?cab.door:0,q=P(EX,3,f*H+48);
+  s+=leaves(3,13.95,14.65,f*H,40,d,"url(#gDoor)",'fill-opacity=".92" stroke="#e3efff" stroke-width=".8"')+`<text x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}" class="fi">${ar}${fl}</text>`;});
+ s+=wallX(14.75,1.95,2.85,z+2,42,"rgba(190,220,255,.22)",'stroke="#cfe3ff" stroke-width=".8"')+leaves(2.85,13.95,14.65,z+2,38,cab.door,"rgba(205,230,255,.4)",'stroke="#e3efff" stroke-width=".8"');
+ $("cabo").innerHTML=s;
+}
+function posAt(t){ // visitor position in grid space (x,y,worldZ)
+ const L=tl.L;let li=L.findIndex(l=>t>=l.t0&&t<l.t0+l.dur);if(li<0)li=L.length-1;
+ const l=L[li],d=cl((t-l.t0)/l.dur)*l.len;let k=1;while(k<l.cum.length-1&&l.cum[k]<d)k++;
+ const a=l.p[k-1],b=l.p[k],w=(d-l.cum[k-1])/((l.cum[k]-l.cum[k-1])||1);
+ return{li,l,g:[a[0]+(b[0]-a[0])*w,a[1]+(b[1]-a[1])*w,a[2]+(b[2]-a[2])*w]};
+}
+function onLeg(l,li){
+ const T=cur();
+ if(l.seg!==vis.seg){vis.seg=l.seg;markStep(l.seg);}
+ if(l.f===null){
+  const mode=curRoute==="lift"?"elevator":"stairs",ic={stairs:"🪜",elevator:"🛗"}[mode];
+  banner(`${ic} ${T[mode]} · ${T["f"+(tl.L[li-1].f+1)]} → ${T["f"+(tl.L[li+1].f+1)]}`);
+  if(vis.nav)setFloor(-1);
+ }else if(vis.nav)setFloor(l.f);
+}
+function arrive(){const T=cur();vis.nav=false;setFloor(-1);updateNavBtn();toast("ok",T.nArrT,T.nArrB,"arr");}
+function frame(ts){
+ requestAnimationFrame(frame);
+ const dt=vis.last?Math.min(80,ts-vis.last):0;vis.last=ts;
+ if(!tl){parkCab(dt);drawCab();return;}
+ vis.t+=dt;const total=tl.total;
+ if(vis.nav&&vis.t>=total)arrive();
+ if(vis.t>total+1500){vis.t=0;vis.leg=-1;vis.seg=-1;}
+ const t=Math.min(vis.t,total-.01);
+ if(curRoute==="lift"){const s=cabAt(t);if(s){const dz=s.z-cab.z;cab.dir=Math.abs(dz)>1e-5?Math.sign(dz):0;cab.z=s.z;cab.door=s.door;}else parkCab(dt);}else parkCab(dt);
+ const {li,l,g}=posAt(t);
+ if(l.k==="ride")g[2]=cab.z*H;                       // inside the cab: the visitor IS at the cab's height, never ahead of it
+ vis.g=g;vis.k=l.k;const q=P(g[0],g[1],g[2]),el=$("vis");
+ el.setAttribute("transform",`translate(${q[0].toFixed(1)} ${(q[1]-14).toFixed(1)})`);
+ el.setAttribute("opacity",(focus>=0&&l.f!==null&&l.f!==focus)?.15:1);
+ if(li!==vis.leg){vis.leg=li;onLeg(l,li);}
+ const c=tl.L.findIndex(x=>x.k==="call");
+ const ph=curRoute==="lift"&&li>=c?(li===c?(t<tl.L[c].t0+3000?"ph1":"ph2"):"ph"+(li-c+2)):"";
+ if(ph+lang!==vis.ph){vis.ph=ph+lang;const e=$("phase");e.textContent=ph?cur()[ph].replace("{f}",tl.L[c].f+1):"";e.classList.toggle("show",!!ph);}
+ $("pbar").style.width=Math.min(100,vis.t/total*100)+"%";
+ drawCab();
+}
+
+function guardianHtml(out,best,T){
+ const ic={ok:"✔",warn:"!",bad:"✕"};let rows,verdict,vc;
+ if(best){const lift=best.r.id==="lift",walk=best.r.id==="walk",free=lift||walk,alt=out.find(x=>x.r.id==="lift");
+  rows=[[free?"ok":"warn",T.gc1,walk?T.gWalk:lift?T.g1ok:T.g1warn],["ok",T.gc2,lift?T.g2lift:walk?T.gWalk:T.g2stairs],["ok",T.gc3,T.g3],["ok",T.gc4,(origin==="entrance"?T.g4:T.g4e).replace("{t}",best.total)]];
+  if(!free&&alt)rows.push([alt.ok?"ok":"warn",T.gc5,alt.ok?T.gAltOk.replace("{t}",alt.total):T.gAltNo]);
+  verdict=free?T.gYes:T.gNo;vc=free?"ok":"warn";
+ }else{rows=out.map(x=>["bad",T[x.r.key],x.why.map(w=>T[w]).join("; ")]);verdict=T.gNone;vc="bad";}
+ return`<h2>🛡️ ${T.gT}</h2><small class="mut">${T.gSub}</small><div class="verd ${vc}">${verdict}</div>${rows.map(r=>`<div class="chk ${r[0]}"><i>${ic[r[0]]}</i><div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join("")}<details class="rules"><summary>${T.gRules}</summary><ol><li>${T.r1}</li><li>${T.r2}</li><li>${T.r3}</li></ol></details>`;
+}
+function whyHtml(out,best,T){
+ const nAv=out.filter(x=>x.ok).length;
+ const li=out.map(x=>`<li class="${x.ok?"ok":"bad"}"><b>${T[x.r.key]}</b> — ${x.ok?`${T.whyAvail}: ${x.total} ${T.min}`:`${T.whyExcl}: ${x.why.map(w=>T[w]).join("; ")}`}</li>`).join("");
+ const c=nAv===2?T.whyBoth.replace("{a}",best.total).replace("{b}",out.find(x=>x!==best).total):nAv===1?T.whyOne:T.whyNone;
+ return`<h2>💡 ${T.whyT}</h2><ol class="wl">${li}</ol><div class="concl">${best?`<b>→ ${T[best.r.key]}</b> `:""}${c}</div><small class="mut">${T.whyRules}</small>`;
+}
+function compareHtml(out,best,T){
+ const mx=Math.max(1,...out.map(x=>x.total));
+ return`<h2>📊 ${T.cmpT}</h2>`+out.map(x=>`<div class="crow ${best&&best.r===x.r?"win":""} ${x.ok?"":"off"}"><div class="ch"><b>${x.r.icon} ${T[x.r.key]}</b><span class="pill ${x.ok?"a":"r"}">${x.ok?T.avail:T.unav}</span></div><div class="cbar"><i style="width:${(x.total/mx*100).toFixed(0)}%"></i><em>${x.total} ${T.min}</em></div><div class="cf"><span>${T.cmpAcc}: <b class="${STEPFREE[x.r.id]?"y":"n"}">${STEPFREE[x.r.id]?"✔ "+T.yes:"✕ "+T.no}</b></span><span>${T.cmpTime}: ${x.total} ${T.min}</span></div></div>`).join("");
+}
+function infoHtml(best,T){
+ if(!best)return`<h2>🧭 ${T.riT}</h2><p class="mut">${T.riNone}</p>`;
+ const s=routeStats(best.r.id);
+ const steps=best.r.segs.map((g,i)=>`<li class="stp" data-i="${i}"><span class="n">${i+1}</span><div><b>${stepText(g[0],origin)[0]}</b><p>${stepText(g[0],origin)[1]}</p></div><time>${g[1]} ${T.min}</time></li>`).join("");
+ return`<h2>🧭 ${T.riT}</h2><div class="rtop"><b>${best.r.icon} ${T[best.r.key]}</b><span class="pill g1">${T.best}</span></div><div class="tiles"><div><big>${best.total}</big><small>${T.min} · ${T.riTime}</small></div><div><big>${s.floors}</big><small>${T.riFloors}</small></div><div><big>${s.turns}</big><small>${T.riTurns}</small></div><div><big>${best.r.segs.length}</big><small>${T.riSteps}</small></div></div><ol class="nsteps">${steps}</ol>`;
+}
+function extras(st,out,best){
+ const T=cur(),nAv=solve(st,"entrance").out.filter(x=>x.ok).length,here=origin==="stage";
+ if(prevSt&&!here){
+  if(prevSt.lift&&!st.lift)toast("bad",T.nElevT,T.nElevB,"lift");
+  if(!prevSt.closed&&st.closed)toast("warn",T.nStairT,T.nStairB,"stairs");
+  if(!prevSt.noStairs&&st.noStairs)toast("info",T.nStepT,T.nStepB,"step");
+  if(prevSt.had&&!best)toast("bad",T.nNoneT,T.nNoneB,"none");
+  if(!prevSt.had&&best)toast("ok",T.nBackT,T.nBackB.replace("{t}",best.total),"back");
+ }
+ prevSt={...st,had:!!best||here};
+ setRoute(best);
+ $("vtxt").textContent=(st.noStairs&&best)?"♿":"🚶";
+ $("nomsg").textContent=T.noT;$("nomsg").classList.toggle("show",!best&&!here);
+ const rows=[["🛗",T.elevator,st.lift?"g":"r",st.lift?T.stOk:T.stDown],["🪜",T.stairs,st.closed?"r":st.noStairs?"y":"g",st.closed?T.stClosed:st.noStairs?T.stUnused:T.stOpen],["🚪",T.corr,nAv===2?"g":nAv===1?"y":"r",nAv===2?T.corrClear:nAv===1?T.corrOne:T.corrNone]];
+ $("status").innerHTML=rows.map(r=>`<div class="srow"><span class="ico">${r[0]}</span><div><b>${r[1]}</b><small>${r[3]}</small></div><i class="dot ${r[2]}"></i></div>`).join("");
+ const key=[+st.noStairs,+st.lift,+st.closed].join();
+ document.querySelectorAll(".scn button").forEach(b=>b.classList.toggle("on",SCN[+b.dataset.s].join()===key));
+ $("rinfo").innerHTML=here?`<h2>🧭 ${T.riT}</h2><p class="mut">${T.hereB}</p>`:infoHtml(best,T);markStep(vis.seg);
+ $("guard").innerHTML=here?`<h2>🛡️ ${T.gT}</h2><p class="mut">${T.here}</p>`:guardianHtml(out,best,T);
+ $("why").innerHTML=here?`<h2>💡 ${T.whyT}</h2><p class="mut">${T.here}</p>`:whyHtml(out,best,T);
+ $("cmp").innerHTML=here?`<h2>📊 ${T.cmpT}</h2><p class="mut">${T.here}</p>`:compareHtml(out,best,T);
+ updateNavBtn();renderDemo();
+}
+
+function demoApply(i){
+ demo.i=i;const d=DEMO[i];if(origin!=="entrance"){origin="entrance";curRoute=undefined;vis.nav=false;}
+ $("noStairs").checked=!!d.s[0];$("lift").checked=!!d.s[1];$("closed").checked=!!d.s[2];render();
+ const {best}=solve(state());demo.act=best?[best.r.id,best.total]:null;
+ demo.res[i]=JSON.stringify(demo.act)===JSON.stringify(d.exp);renderDemo();
+}
+function demoStop(){clearInterval(demo.timer);demo.timer=0;}
+function renderDemo(){
+ const T=cur(),fmt=e=>e?`${e[0]==="stairs"?T.rStairs:T.rLift} · ${e[1]} ${T.min}`:T.demoNone;
+ $("dchips").innerHTML=DEMO.map((d,i)=>`<button class="chipb ${demo.i===i?"cur":""} ${demo.res[i]===true?"p":demo.res[i]===false?"f":""}" data-i="${i}"><b>${i+1}</b>${T.demoSc[i]}${demo.res[i]===true?" ✔":demo.res[i]===false?" ✕":""}</button>`).join("");
+ const done=demo.res.filter(x=>x!==undefined).length,pass=demo.res.filter(Boolean).length;
+ $("dinfo").innerHTML=demo.i<0?T.demoIdle:`<span>${T.demoExp}: <b>${fmt(DEMO[demo.i].exp)}</b></span><span>${T.demoAct}: <b>${fmt(demo.act)}</b></span><span class="${demo.res[demo.i]?"y":"n"}">${demo.res[demo.i]?"✔":"✕"}</span><span class="sum">${T.demoSum.replace("{n}",pass).replace("{m}",done)}</span>`;
+}
+function initUI(){
+ $("cab").innerHTML=cabin();
+ const sf=setFloor;setFloor=function(k){sf(k);[0,1,2].forEach(j=>$("fl"+j).classList.toggle("sel",k===j));};
+ $("navBtn").addEventListener("click",()=>{
+  if(!tl)return;
+  if(vis.nav){vis.nav=false;setFloor(-1);}else{vis.nav=true;vis.t=0;vis.leg=-1;vis.seg=-1;setFloor(tl.L[0].f);}
+  updateNavBtn();
+ });
+ $("recalc").addEventListener("click",()=>{
+  render();vis.t=0;vis.leg=-1;vis.seg=-1;const T=cur(),{best}=solve(state());
+  best?toast("info",T.nRecalcT,T.nRecalcB.replace("{r}",T[best.r.key]).replace("{t}",best.total).replace("{c}",new Date().toLocaleTimeString())):toast("bad",T.nNoneT,T.nNoneB);
+ });
+ $("reset").addEventListener("click",()=>{demoStop();demo.i=-1;demo.res=[];renderDemo();const T=cur();toast("info",T.nResetT,T.nResetB);});
+ document.querySelectorAll(".scn button").forEach(b=>b.addEventListener("click",()=>{const s=SCN[+b.dataset.s];$("noStairs").checked=!!s[0];$("lift").checked=!!s[1];$("closed").checked=!!s[2];render();}));
+ $("dRun").addEventListener("click",()=>{demoStop();demo.res=[];demoApply(0);demo.timer=setInterval(()=>{demo.i<DEMO.length-1?demoApply(demo.i+1):demoStop();},4500);});
+ $("dNext").addEventListener("click",()=>demoApply((demo.i+1)%DEMO.length));
+ $("dStop").addEventListener("click",demoStop);
+ $("dchips").addEventListener("click",e=>{const b=e.target.closest("button");if(b){demoStop();demoApply(+b.dataset.i);}});
+}
+
+
+function applyLang(){
+  const T=I18N[lang];
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(el=>{const v=T[el.dataset.t];if(v!==undefined)el.textContent=v;});
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
+  render();
+}
+buildMap();initUI();
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.l;try{localStorage.setItem("sp-lang",lang)}catch(e){}applyLang();}));
+["noStairs","lift","closed"].forEach(id=>$(id).addEventListener("change",render));
+$("reset").addEventListener("click",()=>{$("noStairs").checked=false;$("lift").checked=true;$("closed").checked=false;setOrigin("entrance");});
+$("locs").addEventListener("click",e=>{const b=e.target.closest("button[data-loc]");if(b)setOrigin(b.dataset.loc);});
+applyLang();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
